@@ -240,10 +240,12 @@ const GameState = {
 function buildFixedMap(trialIndex) {
   const nodes = [];
 
-  // Shuffle priest assignments across layer 1-4 nodes (30 nodes)
+  // Shuffle which priest types get 8 vs 7 (distribution 8-8-7-7 is fixed,
+  // but which type gets which count is randomized per trial)
+  const types = shuffle(['A', 'B', 'C', 'D']);
   const assignments = [
-    ...Array(8).fill('A'), ...Array(8).fill('B'),
-    ...Array(7).fill('C'), ...Array(7).fill('D'),
+    ...Array(8).fill(types[0]), ...Array(8).fill(types[1]),
+    ...Array(7).fill(types[2]), ...Array(7).fill(types[3]),
   ];
   const shuffled = shuffle(assignments);
   let priestIdx = 0;
