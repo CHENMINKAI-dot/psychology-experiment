@@ -60,10 +60,10 @@ const InfoCollectionPhase = {
           剩余步数: <b style="font-size:1.4rem;">${remainingSteps}</b>
         </span>
         <div style="display:flex;gap:6px;">
-          <img src="assets/priests/priest_c.png" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-c);">
-          <img src="assets/priests/priest_a.png" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-a);">
-          <img src="assets/priests/priest_d.png" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-d);">
-          <img src="assets/priests/priest_b.png" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-b);">
+          <img src="assets/priests/priest_c.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-c);">
+          <img src="assets/priests/priest_a.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-a);">
+          <img src="assets/priests/priest_d.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-d);">
+          <img src="assets/priests/priest_b.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-b);">
         </div>
       </div>
     `;

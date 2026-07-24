@@ -77,7 +77,7 @@ body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: url('../assets/scroll-bg.png');
+  background-image: url('../assets/scroll-bg.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -111,7 +111,7 @@ body::after {
   justify-content: center;
   background:
     radial-gradient(ellipse at 50% 40%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.65) 55%, rgba(0,0,0,0.82) 85%, rgba(0,0,0,0.92) 100%),
-    url('../assets/像素风勇者斗巨龙_游戏封面_金红勇者.png');
+    url('../assets/像素风勇者斗巨龙_游戏封面_金红勇者.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -613,7 +613,7 @@ body::after {
   justify-content: center;
   position: relative;
   min-width: 0;
-  background-image: url('../assets/scroll-bg.png');
+  background-image: url('../assets/scroll-bg.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1131,7 +1131,7 @@ body::after {
   position: relative;
   background-image:
     radial-gradient(ellipse at center, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.75) 100%),
-    url('../assets/DNF风格黑暗城堡背景_横版.png');
+    url('../assets/DNF风格黑暗城堡背景_横版.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1658,7 +1658,7 @@ body::after {
   background:
     linear-gradient(90deg, rgba(8, 5, 8, 0.9) 0%, rgba(8, 5, 8, 0.66) 24%, rgba(8, 5, 8, 0.12) 52%, rgba(8, 5, 8, 0.24) 100%),
     linear-gradient(180deg, rgba(5, 3, 5, 0.48) 0%, rgba(5, 3, 5, 0.08) 46%, rgba(5, 3, 5, 0.52) 100%),
-    url('../assets/像素风勇者斗巨龙_游戏封面_金红勇者.png');
+    url('../assets/像素风勇者斗巨龙_游戏封面_金红勇者.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1815,7 +1815,7 @@ body::after {
   background-image:
     radial-gradient(ellipse at 72% 42%, rgba(80, 46, 120, 0.12) 0%, transparent 44%),
     linear-gradient(90deg, rgba(8, 5, 8, 0.9) 0%, rgba(8, 5, 8, 0.7) 34%, rgba(8, 5, 8, 0.18) 70%, rgba(8, 5, 8, 0.44) 100%),
-    url('../assets/DNF风格黑暗城堡背景_横版.png');
+    url('../assets/DNF风格黑暗城堡背景_横版.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -2023,7 +2023,7 @@ body::after {
   background:
     radial-gradient(ellipse at center, rgba(8, 4, 10, 0.08) 0%, rgba(8, 4, 10, 0.2) 34%, rgba(6, 3, 7, 0.7) 100%),
     linear-gradient(180deg, rgba(5, 3, 5, 0.28), rgba(5, 3, 5, 0.08) 48%, rgba(5, 3, 5, 0.5)),
-    url('../assets/像素风勇者斗巨龙_游戏封面_金红勇者.png') center / cover no-repeat;
+    url('../assets/像素风勇者斗巨龙_游戏封面_金红勇者.webp') center / cover no-repeat;
 }
 
 .landing-menu {
@@ -2309,7 +2309,7 @@ body::after {
   isolation: isolate;
   background:
     linear-gradient(180deg, rgba(5, 3, 8, 0.24), rgba(5, 3, 8, 0.54)),
-    url('../assets/reward-hall-hd.png') center / cover no-repeat;
+    url('../assets/reward-hall-hd.webp') center / cover no-repeat;
 }
 
 #trial-result::before {
@@ -2807,7 +2807,7 @@ body::after {
   border: 0;
   border-radius: 0;
   background-color: transparent;
-  background-image: url('../assets/landing-menu-frame-hd-1.png');
+  background-image: url('../assets/landing-menu-frame-hd-1.webp');
   background-position: center;
   background-repeat: no-repeat;
   background-size: 100% 100%;
@@ -2833,7 +2833,7 @@ body::after {
 
 .btn-landing:hover {
   border: 0;
-  background: url('../assets/landing-menu-frame-hd-1.png') center / 100% 100% no-repeat;
+  background: url('../assets/landing-menu-frame-hd-1.webp') center / 100% 100% no-repeat;
   color: #fff6c9;
   text-shadow:
     0 2px 0 rgba(38, 16, 4, 0.98),
@@ -3201,7 +3201,7 @@ body::after {
     pointer-events: none;
     background:
       linear-gradient(180deg, rgba(4, 2, 8, 0.58), rgba(3, 2, 7, 0.72)),
-      url('../assets/dragon-boss-front-hd.png') center / cover no-repeat;
+      url('../assets/dragon-boss-front-hd.webp') center / cover no-repeat;
     filter: blur(10px) brightness(0.58) saturate(0.9);
     opacity: 0.72;
     transform: scale(1.04);
@@ -3401,7 +3401,7 @@ body::after {
     pointer-events: none;
     background:
       linear-gradient(180deg, rgba(4, 2, 8, 0.58), rgba(3, 2, 7, 0.72)),
-      url('../assets/dragon-boss-front-hd.png') center / cover no-repeat;
+      url('../assets/dragon-boss-front-hd.webp') center / cover no-repeat;
     filter: blur(10px) brightness(0.58) saturate(0.9);
     opacity: 0.72;
     transform: scale(1.04);
@@ -3587,7 +3587,7 @@ body::after {
         rgba(8, 4, 18, 0.22) 46%,
         rgba(3, 2, 8, 0.82) 100%
       ),
-      url('../assets/dragon-boss-front-hd.png') center / cover no-repeat;
+      url('../assets/dragon-boss-front-hd.webp') center / cover no-repeat;
     filter: blur(12px) brightness(0.62) saturate(0.95);
     opacity: 0.76;
     transform: scale(1.045);

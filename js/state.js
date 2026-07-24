@@ -272,7 +272,7 @@ function buildFixedMap(trialIndex) {
     if (!isRoot) {
       const priestInfo = PRIEST_TYPES.find(p => p.id === node.priestType);
       node.sigma = priestInfo.sigma;
-      node.portrait = `assets/priests/priest_${node.priestType.toLowerCase()}.png`;
+      node.portrait = `assets/priests/priest_${node.priestType.toLowerCase()}.webp`;
     }
 
     nodes.push(node);

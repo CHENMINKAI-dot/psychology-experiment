@@ -19,7 +19,7 @@ const DragonPhase = {
       <div id="dragon-scene" class="phase-transition">
         <div class="dragon-visual" aria-hidden="true">
           <div class="dragon-sprite" id="dragon-sprite">
-            <img class="dragon-image" src="assets/dragon-boss-front-hd.png" alt="">
+            <img class="dragon-image" src="assets/dragon-boss-front-hd.webp" alt="">
           </div>
           <div class="dragon-vignette"></div>
         </div>
@@ -220,7 +220,7 @@ const DragonPhase = {
 
     const impactTexture = document.createElement('img');
     impactTexture.className = 'slash-vector-impact-texture';
-    impactTexture.src = 'assets/dragon-slash-impact-hd.png';
+    impactTexture.src = 'assets/dragon-slash-impact-hd.webp';
     impactTexture.alt = '';
 
     const impact = document.createElement('div');

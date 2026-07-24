@@ -27,7 +27,7 @@ const MapRenderer = {
   _preloadPortraits() {
     ['a', 'b', 'c', 'd'].forEach(type => {
       const img = new Image();
-      img.src = `assets/priests/priest_${type}.png`;
+      img.src = `assets/priests/priest_${type}.webp`;
       this.portraitImages[type] = img;
     });
   },
@@ -111,7 +111,7 @@ const MapRenderer = {
     // Update the portrait clip reference
     const portraitImg = el.querySelector('.node-portrait');
     if (portraitImg && node.revealed && node.priestType) {
-      portraitImg.setAttribute('href', `assets/priests/priest_${node.priestType.toLowerCase()}.png`);
+      portraitImg.setAttribute('href', `assets/priests/priest_${node.priestType.toLowerCase()}.webp`);
       portraitImg.style.display = '';
     }
   },
