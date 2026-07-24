@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>勇者与巨龙 — 心理学实验</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ===== Landing Page (Game Start Screen) ===== -->
+  <div id="landing-page">
+    <!-- Floating ember particles -->
+    <div class="ember-container" aria-hidden="true">
+      <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span>
+      <span class="ember e4"></span><span class="ember e5"></span><span class="ember e6"></span>
+      <span class="ember e7"></span><span class="ember e8"></span><span class="ember e9"></span>
+      <span class="ember e10"></span><span class="ember e11"></span><span class="ember e12"></span>
+    </div>
+
+    <div class="landing-menu">
+      <div class="landing-title-area">
+        <h1 class="landing-title">勇者与巨龙</h1>
+        <div class="landing-divider"></div>
+        <p class="landing-subtitle">心理学实验</p>
+      </div>
+
+      <div class="landing-buttons">
+        <button class="btn-landing" id="btn-start">开始实验</button>
+        <button class="btn-landing" id="btn-intro">实验介绍</button>
+        <button class="btn-landing" id="btn-settings">设置</button>
+      </div>
+    </div>
+
+    <!-- Subject ID Modal -->
+    <div id="subject-modal" class="landing-modal-overlay" style="display:none;">
+      <div class="landing-modal">
+        <button class="modal-close" id="btn-subject-close">&times;</button>
+        <h2>输入被试编号</h2>
+        <input type="text" id="subject-id-input" class="landing-input"
+               placeholder="例如: S001" maxlength="20" autocomplete="off">
+        <div style="margin-top:20px;">
+          <button class="btn btn-primary" id="btn-subject-confirm" disabled>确认开始</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Intro Modal -->
+    <div id="intro-modal" class="landing-modal-overlay" style="display:none;">
+      <div class="landing-modal landing-modal-lg">
+        <button class="modal-close" id="btn-intro-close">&times;</button>
+        <h2>实验介绍</h2>
+        <div class="intro-body">
+          <p>欢迎参加<strong>"勇者与巨龙"</strong>心理学实验！</p>
+          <p>在这个实验中，你将扮演一位勇者，前往巨龙城堡挑战恶龙。</p>
+          <p>实验共包含多轮试炼，每轮试炼的流程如下：</p>
+          <ol>
+            <li><strong>信息收集阶段</strong>：你将在地图上移动，探索不同的祭司位置。每次移动会消耗步数，请合理规划探索路线。</li>
+            <li><strong>路线规划阶段</strong>：根据已探索的信息，选择一条从起点到第4层节点的路径，依次拜访4位祭司。</li>
+            <li><strong>祈福试炼阶段</strong>：向每位祭司祈福以获取战力。你需要拖动圆环上的滑块来估计祈福目标的位置。估计的区间越窄，获得的战力加成越高，但如果目标落在区间外，则无法获得加成。</li>
+            <li><strong>巨龙挑战阶段</strong>：根据积累的战力挑战巨龙，造成伤害并获得金币奖励。</li>
+          </ol>
+          <p>实验结束后，你的<strong>累计金币</strong>将作为最终得分。</p>
+          <p style="color:var(--text-dim);font-size:0.85rem;">请注意：实验数据仅用于学术研究，请认真完成每一轮试炼。</p>
+          <p style="color:var(--gold-light);">祝你旗开得胜，勇者！</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="landing-modal-overlay" style="display:none;">
+      <div class="landing-modal">
+        <button class="modal-close" id="btn-settings-close">&times;</button>
+        <h2>祭司参数设置</h2>
+        <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:16px;">调整四位祭司的 σ (sigma) 值，影响祈福试炼中目标位置的离散程度。</p>
+        <div class="settings-row" data-priest="A">
+          <span class="priest-dot" style="background:var(--priest-a);"></span>
+          <span class="settings-name">精准祭司</span>
+          <input type="range" class="settings-slider" id="sigma-A" min="10" max="150" value="50" step="5">
+          <span class="settings-value" id="sigma-val-A">50</span>
+        </div>
+        <div class="settings-row" data-priest="B">
+          <span class="priest-dot" style="background:var(--priest-b);"></span>
+          <span class="settings-name">均衡祭司</span>
+          <input type="range" class="settings-slider" id="sigma-B" min="10" max="150" value="60" step="5">
+          <span class="settings-value" id="sigma-val-B">60</span>
+        </div>
+        <div class="settings-row" data-priest="C">
+          <span class="priest-dot" style="background:var(--priest-c);"></span>
+          <span class="settings-name">混沌祭司</span>
+          <input type="range" class="settings-slider" id="sigma-C" min="10" max="150" value="70" step="5">
+          <span class="settings-value" id="sigma-val-C">70</span>
+        </div>
+        <div class="settings-row" data-priest="D">
+          <span class="priest-dot" style="background:var(--priest-d);"></span>
+          <span class="settings-name">狂野祭司</span>
+          <input type="range" class="settings-slider" id="sigma-D" min="10" max="150" value="80" step="5">
+          <span class="settings-value" id="sigma-val-D">80</span>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:20px;justify-content:center;">
+          <button class="btn btn-secondary" id="btn-settings-reset">恢复默认</button>
+          <button class="btn btn-primary" id="btn-settings-save">保存设置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" style="display:none;">
+    <!-- ===== HUD (顶部状态栏) ===== -->
+    <div id="hud">
+      <div class="hud-group">
+        <span id="trial-indicator">第 1 / 30 轮</span>
+        <span id="phase-indicator">🔍 信息收集</span>
+      </div>
+      <div class="hud-group">
+        <div class="hud-stat">
+          <span class="icon">💰</span>
+          <span class="value" id="gold-display">0</span>
+        </div>
+        <div class="hud-stat">
+          <span class="icon">⚔️</span>
+          <span class="value" id="power-display">0.000</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== Main Area ===== -->
+    <div id="main-area">
+      <!-- Map Container -->
+      <div id="map-container">
+        <svg id="map-svg" viewBox="0 0 960 720" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <!-- Info Panel (floating overlay on map) -->
+      <div id="info-panel" style="display:none;">
+        <!-- Dynamically filled by phase modules -->
+      </div>
+    </div>
+
+    <!-- Ring Task Overlay (outside main-area so it survives innerHTML resets) -->
+    <div id="ring-task-overlay" style="display:none;">
+      <div id="ring-task-container">
+        <canvas id="ring-canvas" width="380" height="380"></canvas>
+        <div class="ring-hint" id="ring-hint-area">
+          <img id="ring-priest-portrait" class="ring-priest-portrait" src="" alt="祭司">
+          <div id="ring-priest-name" style="font-size:1.1rem;margin-bottom:4px;"></div>
+          <div id="ring-priest-sigma" style="font-size:0.85rem;color:var(--text-dim);"></div>
+          <div id="ring-priest-desc" style="font-size:0.8rem;color:var(--text-dim);margin-top:4px;"></div>
+        </div>
+        <div class="ring-feedback" id="ring-feedback-area" style="display:none;">
+          <img id="ring-fb-portrait" class="ring-fb-portrait" src="" alt="祭司">
+          <div id="ring-fb-icon" class="ring-fb-icon"></div>
+          <div id="ring-fb-text" class="ring-fb-text"></div>
+          <div id="ring-fb-gain" class="ring-fb-gain"></div>
+          <button class="btn btn-success" id="btn-ring-continue">继续</button>
+        </div>
+        <div style="display:flex;gap:12px;" id="ring-submit-row">
+          <button class="btn btn-primary" id="btn-submit-ring">确认估计</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- ===== JavaScript (load order matters) ===== -->
+  <script src="js/utils.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ring-task.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/phases/info-collection.js"></script>
+  <script src="js/phases/route-planning.js"></script>
+  <script src="js/phases/plan-execution.js"></script>
+  <script src="js/phases/dragon.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

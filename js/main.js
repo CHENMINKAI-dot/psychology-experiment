@@ -1,0 +1,319 @@
+/* ============================================================
+   main.js — 入口：初始化、状态机调度、HUD 更新
+   ============================================================ */
+
+(function() {
+  'use strict';
+
+  // ===== DOM Elements =====
+  const app = document.getElementById('app');
+  const mainArea = document.getElementById('main-area');
+  const infoPanel = document.getElementById('info-panel');
+  const mapSvg = document.getElementById('map-svg');
+  const mapContainer = document.getElementById('map-container');
+  const trialIndicator = document.getElementById('trial-indicator');
+  const phaseIndicator = document.getElementById('phase-indicator');
+  const goldDisplay = document.getElementById('gold-display');
+  const powerDisplay = document.getElementById('power-display');
+
+  // ===== Init Map Renderer =====
+  MapRenderer.init(mapSvg, (nodeId) => {
+    handleNodeClick(nodeId);
+  });
+
+  // ===== Init Phase Modules =====
+
+  // ===== State Change Handler =====
+  GameState.onStateChange = (newPhase) => {
+    updateHUD();
+
+    switch (newPhase) {
+      case 'info-collection':
+        enterInfoCollection();
+        break;
+      case 'route-planning':
+        enterRoutePlanning();
+        break;
+      case 'plan-execution':
+        enterPlanExecution();
+        break;
+      case 'dragon':
+        enterDragon();
+        break;
+      case 'trial-result':
+        enterTrialResult();
+        break;
+      case 'experiment-end':
+        enterExperimentEnd();
+        break;
+    }
+  };
+
+  // ===== Phase Entry Functions =====
+
+  function enterInfoCollection() {
+    // Show map
+    mapContainer.style.display = 'flex';
+    infoPanel.style.display = 'flex';
+
+    // Clear main area extra elements
+    clearMainAreaExtras();
+
+    InfoCollectionPhase.enter();
+  }
+
+  function enterRoutePlanning() {
+    mapContainer.style.display = 'flex';
+    infoPanel.style.display = 'flex';
+    clearMainAreaExtras();
+
+    RoutePlanningPhase.enter();
+  }
+
+  function enterPlanExecution() {
+    mapContainer.style.display = 'flex';
+    infoPanel.style.display = 'flex';
+    clearMainAreaExtras();
+
+    PlanExecutionPhase.enter();
+  }
+
+  function enterDragon() {
+    mapContainer.style.display = 'none';
+    infoPanel.style.display = 'none';
+    clearMainAreaExtras();
+
+    DragonPhase.enter();
+  }
+
+  function enterTrialResult() {
+    mapContainer.style.display = 'none';
+    infoPanel.style.display = 'none';
+    clearMainAreaExtras();
+
+    // Stop dragon battle effects (lightning, rain)
+    DragonPhase.leave();
+
+    TrialResultPhase.enter();
+  }
+
+  function enterExperimentEnd() {
+    mapContainer.style.display = 'none';
+    infoPanel.style.display = 'none';
+    clearMainAreaExtras();
+
+    mainArea.innerHTML = `
+      <div id="experiment-end" class="phase-transition">
+        <div class="end-title">🎉 实验完成！</div>
+        <div class="end-subtitle">
+          你已完成全部 ${TOTAL_TRIALS} 轮实验
+        </div>
+        <div style="font-size:1.3rem;color:var(--gold-light);margin:8px 0;">
+          💰 累计金币: ${GameState.gold.toFixed(0)}
+        </div>
+        <div style="margin-top:16px;display:flex;gap:16px;">
+          <button class="btn btn-primary" id="btn-export-json">
+            导出 JSON 数据
+          </button>
+          <button class="btn btn-secondary" id="btn-export-csv">
+            导出 CSV 汇总
+          </button>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-secondary" id="btn-restart" style="font-size:0.85rem;">
+            重新开始实验
+          </button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('btn-export-json').addEventListener('click', () => {
+      DataManager.exportJSON();
+    });
+
+    document.getElementById('btn-export-csv').addEventListener('click', () => {
+      DataManager.exportSummary();
+    });
+
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      if (confirm('确定要重新开始吗？所有数据将丢失。请先导出数据！')) {
+        DataManager.clearData();
+        GameState.currentTrial = 0;
+        GameState.gold = 0;
+        GameState.initTrial();
+      }
+    });
+  }
+
+  // ===== Node Click Handler =====
+  function handleNodeClick(nodeId) {
+    switch (GameState.phase) {
+      case 'info-collection':
+        InfoCollectionPhase.handleNodeClick(nodeId);
+        break;
+      case 'route-planning':
+        RoutePlanningPhase.handleNodeClick(nodeId);
+        break;
+      default:
+        // No node interaction in other phases
+        break;
+    }
+  }
+
+  // ===== HUD Update (exposed globally for real-time updates) =====
+  GameState.updateHUD = updateHUD;
+
+  function updateHUD() {
+    if (GameState.phase === 'experiment-end') {
+      trialIndicator.textContent = `全部 ${TOTAL_TRIALS} 轮完成`;
+    } else {
+      trialIndicator.textContent = `第 ${GameState.currentTrial + 1} / ${TOTAL_TRIALS} 轮`;
+    }
+    goldDisplay.textContent = GameState.gold.toFixed(0);
+    powerDisplay.textContent = (GameState.combatPower * 100).toFixed(0);
+
+    const phaseNames = {
+      'init': '准备中',
+      'info-collection': '🔍 信息收集',
+      'route-planning': '🗺️ 路线规划',
+      'plan-execution': '⚔️ 规划执行',
+      'dragon': '🐉 巨龙挑战',
+      'trial-result': '📊 结算',
+      'experiment-end': '🏁 实验结束',
+    };
+    phaseIndicator.textContent = phaseNames[GameState.phase] || GameState.phase;
+  }
+
+  // ===== Cleanup =====
+  function clearMainAreaExtras() {
+    // Hide ring overlay (it's outside main-area now, but still needs hiding)
+    const ringOverlay = document.getElementById('ring-task-overlay');
+    if (ringOverlay) ringOverlay.style.display = 'none';
+
+    // Remove extra content but keep map and info panel
+    const children = mainArea.children;
+    for (let i = children.length - 1; i >= 0; i--) {
+      const child = children[i];
+      if (child.id !== 'map-container' && child.id !== 'info-panel') {
+        child.remove();
+      }
+    }
+
+    // Ensure map container is in the main area
+    if (!mainArea.contains(mapContainer)) {
+      mainArea.insertBefore(mapContainer, mainArea.firstChild);
+    }
+    if (!mainArea.contains(infoPanel)) {
+      mainArea.appendChild(infoPanel);
+    }
+  }
+
+  // ===== Init =====
+  function init() {
+    const app = document.getElementById('app');
+    app.style.display = 'none';
+
+    const landingPage = document.getElementById('landing-page');
+
+    // ── Landing page buttons ──
+    document.getElementById('btn-start').addEventListener('click', () => {
+      showModal('subject-modal');
+      document.getElementById('subject-id-input').focus();
+    });
+    document.getElementById('btn-intro').addEventListener('click', () => {
+      showModal('intro-modal');
+    });
+    document.getElementById('btn-settings').addEventListener('click', () => {
+      showModal('settings-modal');
+    });
+
+    // ── Subject ID modal ──
+    const subjectInput = document.getElementById('subject-id-input');
+    const subjectConfirm = document.getElementById('btn-subject-confirm');
+
+    subjectInput.addEventListener('input', () => {
+      subjectConfirm.disabled = subjectInput.value.trim() === '';
+    });
+    subjectInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && subjectInput.value.trim() !== '') {
+        startExperiment();
+      }
+    });
+    subjectConfirm.addEventListener('click', startExperiment);
+    document.getElementById('btn-subject-close').addEventListener('click', () => {
+      hideModal('subject-modal');
+    });
+
+    // ── Intro modal ──
+    document.getElementById('btn-intro-close').addEventListener('click', () => {
+      hideModal('intro-modal');
+    });
+
+    // ── Settings modal ──
+    const defaultSigmas = { A: 50, B: 60, C: 70, D: 80 };
+    ['A','B','C','D'].forEach(id => {
+      const slider = document.getElementById(`sigma-${id}`);
+      const display = document.getElementById(`sigma-val-${id}`);
+      slider.addEventListener('input', () => {
+        display.textContent = slider.value;
+      });
+    });
+
+    document.getElementById('btn-settings-save').addEventListener('click', () => {
+      ['A','B','C','D'].forEach(id => {
+        const val = parseInt(document.getElementById(`sigma-${id}`).value);
+        const priest = PRIEST_TYPES.find(p => p.id === id);
+        if (priest) priest.sigma = val;
+      });
+      hideModal('settings-modal');
+    });
+
+    document.getElementById('btn-settings-reset').addEventListener('click', () => {
+      ['A','B','C','D'].forEach(id => {
+        document.getElementById(`sigma-${id}`).value = defaultSigmas[id];
+        document.getElementById(`sigma-val-${id}`).textContent = defaultSigmas[id];
+      });
+    });
+
+    document.getElementById('btn-settings-close').addEventListener('click', () => {
+      hideModal('settings-modal');
+    });
+
+    // ── Modal helpers ──
+    function showModal(id) {
+      document.getElementById(id).style.display = 'flex';
+    }
+    function hideModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    // Close modals on overlay click
+    document.querySelectorAll('.landing-modal-overlay').forEach(overlay => {
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) overlay.style.display = 'none';
+      });
+    });
+
+    // ── Start experiment ──
+    function startExperiment() {
+      const subjectId = subjectInput.value.trim();
+      if (!subjectId) return;
+
+      GameState.subjectId = subjectId;
+
+      // Hide landing page, show app
+      landingPage.style.display = 'none';
+      app.style.display = '';
+
+      // Always start fresh — clear any previous session data
+      localStorage.removeItem('psych-experiment-data');
+      GameState.allTrialsData = [];
+      GameState.currentTrial = 0;
+      GameState.gold = 0;
+      GameState.initTrial();
+    }
+  }
+
+  // ===== Start =====
+  init();
+})();

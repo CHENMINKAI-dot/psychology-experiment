@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-07-23 14:51:44",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "size": "1536x1024",
+  "endpoint": "https://a6api.com/v1/images/generations",
+  "raw_output": "C:\\Users\\Lenovo\\Documents\\毕业设计\\psychology-experiment\\assets\\_generation_raw\\dragon-slash-arc-hd-chroma.png",
+  "final_output": "C:\\Users\\Lenovo\\Documents\\毕业设计\\psychology-experiment\\assets\\dragon-slash-arc-hd.png",
+  "prompt": "A single enormous diagonal sword-slash energy arc for a dark fantasy high-density pixel-art boss battle overlay, front-facing composition, no character visible and no physical sword visible. The slash sweeps from upper-left foreground toward lower-right across the center, with a white-hot pale-gold core, translucent blue-violet afterimage, subtle orange sparks and thin fragmented energy trails. Dense intricate painterly pixel-art detail matching a colossal purple-black dragon boss scene. The asset must read as one decisive iaijutsu-style cut, not a small beam, not a magic circle, not a lightning bolt. The main slash should span about 80 percent of the canvas width and remain isolated from all edges. Place the entire effect on a perfectly flat uniform pure chroma green #00FF00 background. No shadows or green reflections. No warrior, no person, no hand, no arm, no sword blade, no sword hilt, no creature, no scenery, no UI, no letters, no logo, no watermark. 3:2 landscape overlay asset.",
+  "response_item_keys": [
+    "revised_prompt",
+    "b64_json",
+    "width",
+    "height"
+  ]
+}

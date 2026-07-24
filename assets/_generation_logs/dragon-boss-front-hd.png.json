@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-07-22 22:23:45",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "size": "1536x1024",
+  "endpoint": "https://a6api.com/v1/images/generations",
+  "output": "C:\\Users\\Lenovo\\.claude\\projects\\psychology-experiment\\assets\\dragon-boss-front-hd.png",
+  "prompt": "A cinematic high pixel-density dark fantasy pixel-art boss battle background, landscape 3:2 composition. A colossal black and deep-purple armored dragon faces the player directly, looking straight out of the screen, head and upper body centered, enormous symmetrical wings extending toward both edges, claws reaching slightly forward. Extremely intricate small-pixel detailing on scales, horns, armor plates and wing membranes; dense painterly pixel texture, not low-resolution retro blocks. Glowing red-orange eyes, subtle fire inside the mouth, violet lightning and storm clouds, dark gothic castle ruins behind it, purple-black shadows with restrained orange-red and antique-gold highlights. The dragon must feel threatening and close to the viewer. Leave the bottom 24 percent darker and visually quieter for a game HUD. No interface elements, no bars, no icons, no letters, no words, no watermark.",
+  "response_item_keys": [
+    "revised_prompt",
+    "b64_json",
+    "width",
+    "height"
+  ]
+}

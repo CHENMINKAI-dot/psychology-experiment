@@ -1,0 +1,12 @@
+# Local/generated artifacts
+backups/
+test-artifacts/
+.claude/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+__pycache__/
+*.pyc
+

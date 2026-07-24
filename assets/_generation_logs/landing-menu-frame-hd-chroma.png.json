@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-07-22 22:24:46",
+  "model": "gpt-image-2",
+  "quality": "medium",
+  "size": "1024x1536",
+  "endpoint": "https://a6api.com/v1/images/generations",
+  "output": "C:\\Users\\Lenovo\\.claude\\projects\\psychology-experiment\\assets\\landing-menu-frame-hd-chroma.png",
+  "prompt": "A standalone ornate vertical menu frame for a premium dark fantasy pixel-art RPG title screen, portrait composition. Very high pixel density and intricate painterly pixel detailing, matching a polished modern pixel-art game illustration. Symmetrical carved obsidian stone architecture, dark iron, antique gold filigree, small amber crystals, restrained runes, subtle ember braziers near the lower corners, refined bevels and worn material texture. A large empty rectangular interior for a Chinese game title and three centered menu buttons. The frame and all decorations must avoid green. Place the object on a perfectly flat, uniform pure chroma green #00FF00 background; the inside opening must also be the exact same pure green. No text, no letters, no logos, no watermark, no separate scenery.",
+  "response_item_keys": [
+    "url",
+    "revised_prompt",
+    "width",
+    "height",
+    "b64_json"
+  ]
+}
