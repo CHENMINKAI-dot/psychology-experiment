@@ -213,6 +213,59 @@
     const app = document.getElementById('app');
     app.style.display = 'none';
 
+    // ── Image preloading ──
+    const imagesToPreload = [
+      'assets/像素风勇者斗巨龙_游戏封面_金红勇者.webp',
+      'assets/landing-menu-frame-hd-1.webp',
+      'assets/DNF风格黑暗城堡背景_横版.webp',
+      'assets/dragon-boss-front-hd.webp',
+      'assets/dragon-slash-arc-hd.webp',
+      'assets/dragon-slash-impact-hd.webp',
+      'assets/reward-hall-hd.webp',
+      'assets/scroll-bg.webp',
+      'assets/priests/priest_a.webp',
+      'assets/priests/priest_b.webp',
+      'assets/priests/priest_c.webp',
+      'assets/priests/priest_d.webp',
+    ];
+
+    const loadingOverlay = document.getElementById('loading-overlay');
+    const loadingBarFill = document.getElementById('loading-bar-fill');
+    const loadingPercent = document.getElementById('loading-percent');
+    let loadedCount = 0;
+    const total = imagesToPreload.length;
+
+    function updateProgress() {
+      loadedCount++;
+      const pct = Math.round((loadedCount / total) * 100);
+      loadingBarFill.style.width = pct + '%';
+      loadingPercent.textContent = pct + '%';
+    }
+
+    // Preload all images, update progress, then hide loading screen
+    let preloadChain = Promise.resolve();
+    imagesToPreload.forEach(function(src) {
+      preloadChain = preloadChain.then(function() {
+        return new Promise(function(resolve) {
+          var img = new Image();
+          img.onload = function() { updateProgress(); resolve(); };
+          img.onerror = function() { updateProgress(); resolve(); };
+          img.src = src;
+        });
+      });
+    });
+
+    preloadChain.then(function() {
+      // Small delay so user can see 100% before fade
+      setTimeout(function() {
+        loadingOverlay.classList.add('is-hidden');
+        // Clean up after transition
+        setTimeout(function() {
+          loadingOverlay.style.display = 'none';
+        }, 500);
+      }, 300);
+    });
+
     const landingPage = document.getElementById('landing-page');
 
     // ── Landing page buttons ──

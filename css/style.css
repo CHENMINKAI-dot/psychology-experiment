@@ -3833,3 +3833,80 @@ body::after {
 .slash-vector-scar {
   transform: translate(-50%, -50%) rotate(var(--slash-angle)) scaleX(0.12);
 }
+
+/* ============================================================
+   LOADING OVERLAY — 预加载进度条
+   ============================================================ */
+
+#loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at center, rgba(8, 4, 10, 0.6) 0%, rgba(4, 2, 6, 0.92) 100%);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: opacity 0.5s ease;
+}
+
+#loading-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.loading-title {
+  font-family: STZhongsong, "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+  font-size: 2.6rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #e8c878;
+  text-shadow:
+    0 2px 0 rgba(43, 18, 5, 0.94),
+    0 0 16px rgba(232, 141, 44, 0.42);
+  margin: 0;
+}
+
+.loading-subtitle {
+  font-family: Georgia, serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: rgba(212, 192, 160, 0.8);
+  margin: 0 0 4px;
+}
+
+.loading-bar-track {
+  width: 280px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(212, 168, 67, 0.4);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.loading-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #7a5a10, #d4a843, #f0d878);
+  border-radius: 2px;
+  transition: width 0.2s ease;
+  box-shadow: 0 0 8px rgba(240, 216, 120, 0.4);
+}
+
+.loading-percent {
+  font-family: Georgia, serif;
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  margin: 0;
+  letter-spacing: 0.04em;
+}

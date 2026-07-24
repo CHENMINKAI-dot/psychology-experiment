@@ -16,6 +16,18 @@
 <body>
   <!-- ===== Landing Page (Game Start Screen) ===== -->
   <div id="landing-page">
+    <!-- Loading overlay: preload all images before entering -->
+    <div id="loading-overlay">
+      <div class="loading-content">
+        <p class="loading-title">勇者与巨龙</p>
+        <p class="loading-subtitle">实验素材加载中...</p>
+        <div class="loading-bar-track">
+          <div class="loading-bar-fill" id="loading-bar-fill"></div>
+        </div>
+        <p class="loading-percent" id="loading-percent">0%</p>
+      </div>
+    </div>
+
     <!-- Floating ember particles -->
     <div class="ember-container" aria-hidden="true">
       <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span>
