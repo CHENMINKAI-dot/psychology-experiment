@@ -651,7 +651,7 @@ body::after {
 
 /* Fogged non-selectable: silver ring + glow */
 .map-node.fogged:not(.selectable) .node-circle {
-  stroke: #b0b0b0;
+  stroke: #ffffff;
   filter: url(#silver-glow);
 }
 
