@@ -720,10 +720,23 @@ body::after {
   animation: portrait-blink 1.2s ease-in-out infinite;
 }
 
+.map-node.selectable.revealed-a .node-portrait,
+.map-node.selectable.revealed-b .node-portrait,
+.map-node.selectable.revealed-c .node-portrait,
+.map-node.selectable.revealed-d .node-portrait {
+  animation: portrait-blink-revealed 1.2s ease-in-out infinite;
+}
+
 @keyframes portrait-blink {
   0% { opacity: 0; }
   50% { opacity: 1; }
   100% { opacity: 0; }
+}
+
+@keyframes portrait-blink-revealed {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 /* Route planning selected nodes 鈥?thicker gold */
