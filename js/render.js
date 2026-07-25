@@ -253,7 +253,10 @@ const MapRenderer = {
       g.classList.add('node-0');
     } else if (!node.revealed) {
       g.classList.add('fogged');
-      if (portrait) portrait.style.display = 'none';
+      if (portrait) {
+        portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+        portrait.style.display = '';
+      }
     } else if (node.priestType) {
       g.classList.add(`revealed-${node.priestType.toLowerCase()}`);
       if (portrait) {
