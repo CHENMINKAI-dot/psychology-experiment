@@ -150,7 +150,7 @@ const GameState = {
 
   getAccessibleNodes() {
     return this.nodes.filter(n =>
-      !n.visited && n.layer < 4 && n.id !== this.currentPosition &&
+      !n.visited && n.id !== this.currentPosition &&
       getConnected(n.id).some(connId => {
         const conn = this.getNode(connId);
         return conn && conn.revealed;
@@ -170,7 +170,6 @@ const GameState = {
     });
     if (!adjacentRevealed) return { ok: false, reason: '被迷雾笼罩，无法前往' };
     if (node.visited) return { ok: false, reason: '您不需要点击该节点' };
-    if (node.layer === 4) return { ok: false, reason: '您不需要点击该节点' };
     if (node.id === this.currentPosition) return { ok: false, reason: '您已在此节点' };
     return { ok: true };
   },
