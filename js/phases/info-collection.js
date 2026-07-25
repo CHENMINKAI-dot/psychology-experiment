@@ -45,7 +45,9 @@ const InfoCollectionPhase = {
       highlightCurrent: false,
     });
     const accessible = GameState.getAccessibleNodes();
-    MapRenderer.highlightAccessibleNodes(accessible.map(n => n.id));
+    if (GameState.stepsRemaining > 0) {
+      MapRenderer.highlightAccessibleNodes(accessible.map(n => n.id));
+    }
   },
 
   _renderInfoPanel() {
