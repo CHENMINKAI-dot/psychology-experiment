@@ -18,6 +18,9 @@ const MapRenderer = {
   // Track loaded portrait images
   portraitImages: {},
 
+  // Black circle placeholder for selectable unrevealed nodes (blinks via CSS)
+  BLACK_PLACEHOLDER: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Ccircle cx=%2228%22 cy=%2228%22 r=%2228%22 fill=%22%23120a04%22/%3E%3C/svg%3E',
+
   init(svgElement, onNodeClickCallback) {
     this.svg = svgElement;
     this.onNodeClick = onNodeClickCallback;
@@ -114,15 +117,21 @@ const MapRenderer = {
     Object.values(this.nodeElements).forEach(el => {
       const nid = parseInt(el.getAttribute('data-node-id'));
       const portrait = el.querySelector('.node-portrait');
+      if (!portrait) return;
+
+      const node = GameState.getNode(nid);
+
       if (accessibleIds.includes(nid)) {
         el.classList.add('selectable');
-        if (portrait) {
-          portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==');
+        if (node && !node.revealed) {
+          portrait.setAttribute('href', this.BLACK_PLACEHOLDER);
           portrait.style.display = '';
         }
       } else {
         el.classList.remove('selectable');
-        if (portrait) portrait.style.display = 'none';
+        if (node && !node.revealed) {
+          portrait.style.display = 'none';
+        }
       }
     });
   },
