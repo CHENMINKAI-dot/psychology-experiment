@@ -699,43 +699,21 @@ body::after {
   50% { stroke-opacity: 0.3; stroke-width: 10; }
 }
 
-/* Selectable nodes — solid amber ring with glow pulse */
+/* Selectable nodes — entire node blinks */
+.map-node.selectable {
+  animation: selectable-blink 0.8s ease-in-out infinite;
+}
+
 .map-node.selectable .node-circle {
   stroke: var(--gold-light) !important;
   stroke-width: 5 !important;
   stroke-dasharray: none;
   filter: url(#glow);
-  animation: selectable-pulse 1.0s ease-in-out infinite;
 }
 
-.map-node.selectable {
-  filter: drop-shadow(0 0 12px rgba(240, 216, 120, 0.65));
-}
-
-@keyframes selectable-pulse {
-  0%, 100% { stroke: rgba(240, 216, 120, 0.35); stroke-width: 4; }
-  50% { stroke: rgba(240, 216, 120, 1); stroke-width: 5; }
-}
-
-/* Override for revealed selectable nodes: no dashed ring, portrait blinks instead */
-.map-node.selectable.revealed-a .node-circle,
-.map-node.selectable.revealed-b .node-circle,
-.map-node.selectable.revealed-c .node-circle,
-.map-node.selectable.revealed-d .node-circle {
-  stroke: var(--amber) !important;
-  stroke-width: 3 !important;
-  stroke-dasharray: none;
-  animation: none;
-}
-
-/* Portrait blink on revealed selectable nodes */
-.map-node.selectable .node-portrait {
-  animation: portrait-blink 1.2s ease-in-out infinite;
-}
-
-@keyframes portrait-blink {
+@keyframes selectable-blink {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
+  50% { opacity: 0.3; }
 }
 
 /* Route planning selected nodes 鈥?thicker gold */
