@@ -3920,9 +3920,8 @@ body::after {
   width: 100%;
   height: auto;
   filter:
-    drop-shadow(0 4px 0 rgba(48, 24, 10, 0.72))
-    drop-shadow(0 9px 18px rgba(0, 0, 0, 0.72))
-    drop-shadow(0 0 20px rgba(240, 160, 40, 0.35));
+    drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6))
+    drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 /* Hide the old text-based title rules (they no longer apply since <h1> was replaced) */
