@@ -721,8 +721,10 @@ body::after {
 }
 
 @keyframes portrait-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
+  0%, 50% { opacity: 0; }
+  62% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 /* Route planning selected nodes 鈥?thicker gold */
