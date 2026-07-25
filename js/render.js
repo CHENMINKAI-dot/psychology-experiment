@@ -95,12 +95,6 @@ const MapRenderer = {
       });
     });
 
-    // Highlight accessible nodes
-    if (GameState.phase === 'info-collection') {
-      const accessible = GameState.getAccessibleNodes();
-      const accessibleIds = accessible.map(n => n.id);
-      this.highlightAccessibleNodes(accessibleIds);
-    }
   },
 
   updateNode(node, options = {}) {
