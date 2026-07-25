@@ -129,7 +129,7 @@ const PRIEST_TYPES = [
 ];
 
 const TOTAL_TRIALS = 20;
-const INFO_STEPS = 8;
+const INFO_STEPS = 20;
 const TOTAL_LAYERS = 4;  // 层级 1-4
 const NODES_PER_LAYER = [2, 4, 8, 16];  // 每层节点数
 

@@ -149,9 +149,10 @@ const GameState = {
   getRevealedNodes() { return this.nodes.filter(n => n.revealed); },
 
   getAccessibleNodes() {
-    // Only unvisited non-leaf (layer < 4) revealed nodes
+    // Connected non-visited non-leaf nodes (ignores fog status)
+    const connected = getConnected(this.currentPosition);
     return this.nodes.filter(n =>
-      n.revealed && !n.visited && n.layer < 4 && n.id !== this.currentPosition
+      connected.includes(n.id) && !n.visited && n.layer < 4 && n.id !== this.currentPosition
     );
   },
 
@@ -161,7 +162,7 @@ const GameState = {
   canMoveTo(nodeId) {
     const node = this.getNode(nodeId);
     if (!node) return { ok: false, reason: '节点不存在' };
-    if (!node.revealed) return { ok: false, reason: '被迷雾笼罩，无法前往' };
+    if (!getConnected(this.currentPosition).includes(nodeId)) return { ok: false, reason: '只能移动到相邻节点' };
     if (node.visited) return { ok: false, reason: '您不需要点击该节点' };
     if (node.layer === 4) return { ok: false, reason: '您不需要点击该节点' };
     if (node.id === this.currentPosition) return { ok: false, reason: '您已在此节点' };
@@ -175,7 +176,6 @@ const GameState = {
     const node = this.getNode(targetId);
     node.visited = true;
     this.revealNode(targetId);
-    getConnected(targetId).forEach(id => this.revealNode(id));
     this.stepsRemaining--;
     if (this.stepsRemaining <= 0) {
       this.currentTrialData.phase1 = {
