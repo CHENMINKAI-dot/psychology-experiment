@@ -722,8 +722,8 @@ body::after {
 
 @keyframes portrait-blink {
   0%, 50% { opacity: 0; }
-  62% { opacity: 1; }
-  88% { opacity: 1; }
+  68% { opacity: 1; }
+  82% { opacity: 1; }
   100% { opacity: 0; }
 }
 
