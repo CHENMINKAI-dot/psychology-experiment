@@ -116,24 +116,36 @@ const MapRenderer = {
   highlightAccessibleNodes(accessibleIds) {
     Object.values(this.nodeElements).forEach(el => {
       const nid = parseInt(el.getAttribute('data-node-id'));
-      const portrait = el.querySelector('.node-portrait');
-      if (!portrait) return;
-
-      const node = GameState.getNode(nid);
-
-      if (accessibleIds.includes(nid)) {
-        el.classList.add('selectable');
-        if (node && !node.revealed) {
-          portrait.setAttribute('href', this.BLACK_PLACEHOLDER);
-          portrait.style.display = '';
-        }
-      } else {
-        el.classList.remove('selectable');
-        if (node && !node.revealed) {
-          portrait.style.display = 'none';
-        }
+      if (el.querySelector('.node-portrait')) {
+        this.setNodeSelectable(nid, accessibleIds.includes(nid));
       }
     });
+  },
+
+  /**
+   * Set a single node's selectable state. Handles both CSS class
+   * and portrait placeholder visibility.
+   */
+  setNodeSelectable(nodeId, selectable) {
+    const el = this.nodeElements[nodeId];
+    if (!el) return;
+    const portrait = el.querySelector('.node-portrait');
+    if (!portrait) return;
+
+    const node = GameState.getNode(nodeId);
+
+    if (selectable) {
+      el.classList.add('selectable');
+      if (node && !node.revealed) {
+        portrait.setAttribute('href', this.BLACK_PLACEHOLDER);
+        portrait.style.display = '';
+      }
+    } else {
+      el.classList.remove('selectable');
+      if (node && !node.revealed) {
+        portrait.style.display = 'none';
+      }
+    }
   },
 
   // ─── Internal ───

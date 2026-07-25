@@ -69,12 +69,8 @@ const RoutePlanningPhase = {
       selectableIds = lastNode.children;
     }
 
-    // Update node visuals
     selectableIds.forEach(id => {
-      const el = MapRenderer.nodeElements[id];
-      if (el) {
-        el.classList.add('selectable');
-      }
+      MapRenderer.setNodeSelectable(id, true);
     });
   },
 
