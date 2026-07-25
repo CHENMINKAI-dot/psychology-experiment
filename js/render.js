@@ -113,10 +113,16 @@ const MapRenderer = {
   highlightAccessibleNodes(accessibleIds) {
     Object.values(this.nodeElements).forEach(el => {
       const nid = parseInt(el.getAttribute('data-node-id'));
+      const portrait = el.querySelector('.node-portrait');
       if (accessibleIds.includes(nid)) {
         el.classList.add('selectable');
+        if (portrait) {
+          portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==');
+          portrait.style.display = '';
+        }
       } else {
         el.classList.remove('selectable');
+        if (portrait) portrait.style.display = 'none';
       }
     });
   },
@@ -209,9 +215,8 @@ const MapRenderer = {
       if (node.revealed && node.portrait) {
         portrait.setAttribute('href', node.portrait);
       } else {
-        // Fogged: show black placeholder so selectable blink is visible
-        portrait.style.display = '';
         portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==');
+        portrait.style.display = 'none';
       }
       g.appendChild(portrait);
     }
@@ -255,7 +260,7 @@ const MapRenderer = {
       g.classList.add('fogged');
       if (portrait) {
         portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==');
-        portrait.style.display = '';
+        portrait.style.display = 'none';
       }
     } else if (node.priestType) {
       g.classList.add(`revealed-${node.priestType.toLowerCase()}`);
