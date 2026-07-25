@@ -18,9 +18,6 @@ const MapRenderer = {
   // Track loaded portrait images
   portraitImages: {},
 
-  // Black circle placeholder for selectable unrevealed nodes (blinks via CSS)
-  BLACK_PLACEHOLDER: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 56 56%22%3E%3Ccircle cx=%2228%22 cy=%2228%22 r=%2228%22 fill=%22%23120a04%22/%3E%3C/svg%3E',
-
   init(svgElement, onNodeClickCallback) {
     this.svg = svgElement;
     this.onNodeClick = onNodeClickCallback;
@@ -129,22 +126,10 @@ const MapRenderer = {
   setNodeSelectable(nodeId, selectable) {
     const el = this.nodeElements[nodeId];
     if (!el) return;
-    const portrait = el.querySelector('.node-portrait');
-    if (!portrait) return;
-
-    const node = GameState.getNode(nodeId);
-
     if (selectable) {
       el.classList.add('selectable');
-      if (node && !node.revealed) {
-        portrait.setAttribute('href', this.BLACK_PLACEHOLDER);
-        portrait.style.display = '';
-      }
     } else {
       el.classList.remove('selectable');
-      if (node && !node.revealed) {
-        portrait.style.display = 'none';
-      }
     }
   },
 
@@ -235,11 +220,16 @@ const MapRenderer = {
 
       if (node.revealed && node.portrait) {
         portrait.setAttribute('href', node.portrait);
-      } else {
-        portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==');
-        portrait.style.display = 'none';
       }
       g.appendChild(portrait);
+
+      // ── Question mark (visible only for unrevealed nodes, controlled by CSS) ──
+      const question = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      question.setAttribute('class', 'node-question');
+      question.setAttribute('text-anchor', 'middle');
+      question.setAttribute('dy', '0.35em');
+      question.textContent = '?';
+      g.appendChild(question);
     }
 
     // ── Layer label ──
@@ -279,10 +269,7 @@ const MapRenderer = {
       g.classList.add('node-0');
     } else if (!node.revealed) {
       g.classList.add('fogged');
-      if (portrait) {
-        portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==');
-        portrait.style.display = 'none';
-      }
+      // CSS handles hiding portrait and showing question mark
     } else if (node.priestType) {
       g.classList.add(`revealed-${node.priestType.toLowerCase()}`);
       if (portrait) {

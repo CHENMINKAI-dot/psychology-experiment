@@ -652,6 +652,9 @@ body::after {
   opacity: 0.7;
 }
 
+/* Fogged nodes: hide portrait (question mark is shown instead) */
+.map-node.fogged .node-portrait { display: none; }
+
 /* Revealed node - colored ring based on priest type */
 .map-node.revealed-a .node-circle {
   fill: #120a04;
@@ -716,21 +719,11 @@ body::after {
   animation: none;
 }
 
-.map-node.selectable .node-portrait {
-  animation: portrait-blink 1.2s ease-in-out infinite;
-}
-
 .map-node.selectable.revealed-a .node-portrait,
 .map-node.selectable.revealed-b .node-portrait,
 .map-node.selectable.revealed-c .node-portrait,
 .map-node.selectable.revealed-d .node-portrait {
   animation: portrait-blink-revealed 1.2s ease-in-out infinite;
-}
-
-@keyframes portrait-blink {
-  0% { opacity: 0; }
-  50% { opacity: 1; }
-  100% { opacity: 0; }
 }
 
 @keyframes portrait-blink-revealed {
@@ -782,6 +775,34 @@ body::after {
 .map-node.fogged .node-label {
   fill: #6a5a40;
   text-shadow: none;
+}
+
+/* Question mark text for unrevealed nodes */
+.map-node .node-question {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: bold;
+  fill: var(--parchment);
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.map-node.fogged .node-question {
+  opacity: 0.85;
+}
+
+/* Revealed nodes: hide question mark, show portrait */
+.map-node.revealed-a .node-question,
+.map-node.revealed-b .node-question,
+.map-node.revealed-c .node-question,
+.map-node.revealed-d .node-question {
+  display: none;
+}
+
+/* Selectable fogged node: question mark blinks */
+.map-node.fogged.selectable .node-question {
+  animation: portrait-blink-revealed 1.2s ease-in-out infinite;
 }
 
 /* ============================================================
