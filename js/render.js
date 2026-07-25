@@ -227,7 +227,6 @@ const MapRenderer = {
       const question = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       question.setAttribute('class', 'node-question');
       question.setAttribute('text-anchor', 'middle');
-      question.setAttribute('dy', '0.35em');
       question.textContent = '?';
       g.appendChild(question);
     }

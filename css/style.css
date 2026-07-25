@@ -645,11 +645,10 @@ body::after {
 
 /* Fogged node */
 .map-node.fogged .node-circle {
-  fill: #1a0e05;
+  fill: #0a0401;
   stroke: #5a4830;
   stroke-width: 2.5;
   filter: none;
-  opacity: 0.7;
 }
 
 /* Fogged nodes: hide portrait (question mark is shown instead) */
