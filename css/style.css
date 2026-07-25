@@ -699,15 +699,11 @@ body::after {
   50% { stroke-opacity: 0.3; stroke-width: 10; }
 }
 
-/* Selectable nodes — fogged blinks whole node, revealed blinks portrait */
+/* Selectable nodes — revealed blinks portrait, fogged blinks black placeholder */
 .map-node.selectable .node-circle {
   stroke: var(--gold-light) !important;
   stroke-width: 5 !important;
   stroke-dasharray: none;
-}
-
-.map-node.selectable.fogged {
-  animation: node-blink 1.2s ease-in-out infinite;
 }
 
 .map-node.selectable.revealed-a .node-circle,
@@ -722,11 +718,6 @@ body::after {
 
 .map-node.selectable .node-portrait {
   animation: portrait-blink 1.2s ease-in-out infinite;
-}
-
-@keyframes node-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.2; }
 }
 
 @keyframes portrait-blink {

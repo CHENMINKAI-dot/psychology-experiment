@@ -209,8 +209,9 @@ const MapRenderer = {
       if (node.revealed && node.portrait) {
         portrait.setAttribute('href', node.portrait);
       } else {
-        // Fogged: show nothing or dark placeholder
-        portrait.style.display = 'none';
+        // Fogged: show black placeholder so selectable blink is visible
+        portrait.style.display = '';
+        portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
       }
       g.appendChild(portrait);
     }
