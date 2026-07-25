@@ -699,14 +699,40 @@ body::after {
   50% { stroke-opacity: 0.3; stroke-width: 10; }
 }
 
-/* Selectable nodes — entire node blinks */
-.map-node.selectable {
-  animation: selectable-blink 0.8s ease-in-out infinite;
+/* Selectable nodes — dashed ring pulse for fogged, portrait blink for revealed */
+.map-node.selectable .node-circle {
+  stroke: var(--gold-light) !important;
+  stroke-width: 5 !important;
+  stroke-dasharray: 10 6;
+  animation: selectable-pulse 1.2s ease-in-out infinite;
 }
 
-@keyframes selectable-blink {
+.map-node.selectable {
+  filter: drop-shadow(0 0 6px rgba(240, 216, 120, 0.55));
+}
+
+@keyframes selectable-pulse {
+  0%, 100% { stroke-opacity: 0.3; }
+  50% { stroke-opacity: 1; }
+}
+
+.map-node.selectable.revealed-a .node-circle,
+.map-node.selectable.revealed-b .node-circle,
+.map-node.selectable.revealed-c .node-circle,
+.map-node.selectable.revealed-d .node-circle {
+  stroke: var(--amber) !important;
+  stroke-width: 3 !important;
+  stroke-dasharray: none;
+  animation: none;
+}
+
+.map-node.selectable .node-portrait {
+  animation: portrait-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes portrait-blink {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+  50% { opacity: 0.2; }
 }
 
 /* Route planning selected nodes 鈥?thicker gold */
