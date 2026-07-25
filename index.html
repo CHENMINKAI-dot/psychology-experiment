@@ -63,24 +63,115 @@
       </div>
     </div>
 
-    <!-- Intro Modal -->
+    <!-- Intro Modal (实验介绍 — 多页滑动教程) -->
     <div id="intro-modal" class="landing-modal-overlay" style="display:none;">
-      <div class="landing-modal landing-modal-lg">
+      <div class="landing-modal tutorial-modal">
         <button class="modal-close" id="btn-intro-close">&times;</button>
-        <h2>实验介绍</h2>
-        <div class="intro-body">
-          <p>欢迎参加<strong>"勇者与巨龙"</strong>心理学实验！</p>
-          <p>在这个实验中，你将扮演一位勇者，前往巨龙城堡挑战恶龙。</p>
-          <p>实验共包含多轮试炼，每轮试炼的流程如下：</p>
-          <ol>
-            <li><strong>信息收集阶段</strong>：你将在地图上移动，探索不同的祭司位置。每次移动会消耗步数，请合理规划探索路线。</li>
-            <li><strong>路线规划阶段</strong>：根据已探索的信息，选择一条从起点到第4层节点的路径，依次拜访4位祭司。</li>
-            <li><strong>祈福试炼阶段</strong>：向每位祭司祈福以获取战力。你需要拖动圆环上的滑块来估计祈福目标的位置。估计的区间越窄，获得的战力加成越高，但如果目标落在区间外，则无法获得加成。</li>
-            <li><strong>巨龙挑战阶段</strong>：根据积累的战力挑战巨龙，造成伤害并获得金币奖励。</li>
-          </ol>
-          <p>实验结束后，你的<strong>累计金币</strong>将作为最终得分。</p>
-          <p style="color:var(--text-dim);font-size:0.85rem;">请注意：实验数据仅用于学术研究，请认真完成每一轮试炼。</p>
-          <p style="color:var(--gold-light);">祝你旗开得胜，勇者！</p>
+
+        <div class="tutorial-dots" id="intro-dots">
+          <span class="tutorial-dot is-active"></span>
+          <span class="tutorial-dot"></span>
+          <span class="tutorial-dot"></span>
+          <span class="tutorial-dot"></span>
+          <span class="tutorial-dot"></span>
+        </div>
+
+        <div class="tutorial-slides" id="intro-slides">
+          <div class="tutorial-slide is-active" data-slide="1">
+            <h2 class="tutorial-slide-title">欢迎，勇者！</h2>
+            <img class="tutorial-hero-img" src="assets/勇者与巨龙_游戏标题.webp?v=2" alt="勇者与巨龙">
+            <div class="tutorial-body">
+              <p>在"勇者与巨龙"的奇幻世界中，你将扮演一位勇敢的冒险者，穿越黑暗森林，拜访祭司获取祝福力量，最终挑战盘踞在城堡中的恶龙。</p>
+              <div class="tutorial-highlight">
+                <p><strong>重要提示：</strong>你的<b>被试费</b>与实验中的<b>累计金币</b>直接挂钩，金币越多，被试费越高！请认真完成每一轮试炼。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="tutorial-slide" data-slide="2">
+            <h2 class="tutorial-slide-title">实验流程</h2>
+            <div class="tutorial-body">
+              <p>实验共包含 <strong>20 轮</strong>试炼，每轮分为四个阶段：</p>
+              <div class="tutorial-phases">
+                <div class="tutorial-phase">
+                  <span class="tutorial-phase-icon">🔍</span>
+                  <div><strong>信息收集</strong><p>在地图上移动探索（共8步），揭示隐藏的祭司位置和类型</p></div>
+                </div>
+                <div class="tutorial-phase">
+                  <span class="tutorial-phase-icon">🗺️</span>
+                  <div><strong>路线规划</strong><p>选择一条从起点到第4层的路径，依次拜访4位祭司。即使节点尚未揭开也可以选择，选择后将在祈福试炼中得知该节点的祭司身份</p></div>
+                </div>
+                <div class="tutorial-phase">
+                  <span class="tutorial-phase-icon">🙏</span>
+                  <div><strong>祈福试炼</strong><p>对每位祭司完成圆环估计任务，获取战力加成</p></div>
+                </div>
+                <div class="tutorial-phase">
+                  <span class="tutorial-phase-icon">🐉</span>
+                  <div><strong>巨龙挑战</strong><p>用积累的战力挑战巨龙。战力越高，对巨龙造成的伤害越高，获得的金币奖励也越多</p></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tutorial-slide" data-slide="3">
+            <h2 class="tutorial-slide-title">祈福试炼详解</h2>
+            <div class="tutorial-body">
+              <p>拜访祭司后，祭司会召唤出一枚<strong>"祝福灵种"</strong>，灵种将随机出现在圆环上的某个位置。<strong>灵种的位置对玩家不可见</strong>，你需要<strong>拖动圆环上的手柄</strong>划定一个估计区间来预测灵种的位置，提交后才会揭晓灵种究竟落在何处：</p>
+              <div class="tutorial-ring-demo">
+                <div class="tutorial-ring-visual">
+                  <svg viewBox="-100 -100 200 200" width="160" height="160">
+                    <circle cx="0" cy="0" r="75" fill="none" stroke="rgba(212,168,67,0.35)" stroke-width="2"/>
+                    <circle cx="0" cy="0" r="55" fill="none" stroke="rgba(212,168,67,0.35)" stroke-width="2"/>
+                    <line x1="55" y1="0" x2="75" y2="0" stroke="rgba(240,216,120,0.5)" stroke-width="1" stroke-dasharray="3,3"/>
+                    <path d="M 47.6,-27.5 A 55,55 0 0,1 47.6,27.5 L 65.0,37.5 A 75,75 0 0,0 65.0,-37.5 Z" fill="rgba(90,187,106,0.35)" stroke="#5abb6a" stroke-width="1.5"/>
+                    <circle cx="40" cy="-5" r="4" fill="#f0d878" stroke="#7a5a10" stroke-width="1.5"/>
+                    <text x="46" y="-1" font-size="11" fill="#f0d878" font-family="serif">灵种</text>
+                    <text x="78" y="4" font-size="9" fill="rgba(240,216,120,0.6)" text-anchor="start" font-family="serif">0°</text>
+                  </svg>
+                </div>
+                <div class="tutorial-ring-rules">
+                  <div class="tutorial-rule hit">
+                    <span class="tutorial-rule-icon">✅</span>
+                    <p>灵种落在区间内 → 获得战力，区间越窄战力越高</p>
+                  </div>
+                  <div class="tutorial-rule miss">
+                    <span class="tutorial-rule-icon">❌</span>
+                    <p>灵种落在区间外 → 无法获得战力</p>
+                  </div>
+                </div>
+              </div>
+              <p class="tutorial-text-sm">祈福获得的战力将累积到巨龙挑战阶段。战力越高，对巨龙造成的伤害越高，获得的金币也越多</p>
+            </div>
+          </div>
+
+          <div class="tutorial-slide" data-slide="4">
+            <h2 class="tutorial-slide-title">四位祭司</h2>
+            <div class="tutorial-body">
+              <p>地图中共有四位不同的祭司。所有祭司的"祝福灵种"都会以 <strong>0° 为中心</strong>在圆环上随机出现，但<strong>不同祭司的出现位置随机性各不相同</strong>。你需要通过信息收集阶段探索地图，逐步了解每位祭司的分布规律。</p>
+              <div class="tutorial-priest-grid" id="intro-priest-grid"></div>
+            </div>
+          </div>
+
+          <div class="tutorial-slide" data-slide="5">
+            <h2 class="tutorial-slide-title">准备出发！</h2>
+            <div class="tutorial-body">
+              <div class="tutorial-tips">
+                <p><strong>探险小贴士：</strong></p>
+                <ul>
+                  <li>信息收集阶段注意合理分配步数</li>
+                  <li>灵种落在估计区间外就无法获得战力奖励</li>
+                  <li>战力直接决定你对巨龙的伤害，伤害越高，金币越多</li>
+                  <li>记住：<b>累计金币决定你的被试费</b></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tutorial-nav">
+          <button class="btn btn-secondary tutorial-nav-btn" id="btn-intro-prev" disabled>上一步</button>
+          <span class="tutorial-page-info" id="intro-page-info">1 / 5</span>
+          <button class="btn btn-primary tutorial-nav-btn" id="btn-intro-next">下一步</button>
         </div>
       </div>
     </div>
@@ -121,6 +212,7 @@
         </div>
       </div>
     </div>
+
   </div>
 
   <div id="app" style="display:none;">

@@ -276,6 +276,7 @@
     });
     document.getElementById('btn-intro').addEventListener('click', () => {
       showModal('intro-modal');
+      goToIntroSlide(1);
     });
     document.getElementById('btn-settings').addEventListener('click', () => {
       showModal('settings-modal');
@@ -346,6 +347,84 @@
       overlay.addEventListener('click', (e) => {
         if (e.target === overlay) overlay.style.display = 'none';
       });
+    });
+
+    // ── Intro slide navigation ──
+    let introCurrentSlide = 1;
+    const TOTAL_INTRO_SLIDES = 5;
+
+    // Populate priest grid from PRIEST_TYPES (portraits only, no variability info)
+    (function populatePriestGrid() {
+      const grid = document.getElementById('intro-priest-grid');
+      if (!grid || typeof PRIEST_TYPES === 'undefined') return;
+
+      PRIEST_TYPES.forEach(function(priest) {
+        var card = document.createElement('div');
+        card.className = 'tutorial-priest-card';
+
+        card.innerHTML =
+          '<img class="tutorial-priest-portrait" ' +
+            'src="assets/priests/priest_' + priest.id.toLowerCase() + '.webp" ' +
+            'alt="祭司" loading="lazy">';
+
+        grid.appendChild(card);
+      });
+    })();
+
+    function goToIntroSlide(n) {
+      introCurrentSlide = n;
+
+      document.querySelectorAll('#intro-slides .tutorial-slide').forEach(function(slide, i) {
+        slide.classList.toggle('is-active', i + 1 === n);
+      });
+
+      document.querySelectorAll('#intro-dots .tutorial-dot').forEach(function(dot, i) {
+        dot.classList.toggle('is-active', i + 1 === n);
+      });
+
+      var prevBtn = document.getElementById('btn-intro-prev');
+      var nextBtn = document.getElementById('btn-intro-next');
+
+      prevBtn.disabled = (n === 1);
+
+      if (n === TOTAL_INTRO_SLIDES) {
+        nextBtn.textContent = '完成';
+        nextBtn.classList.add('btn-success');
+        nextBtn.classList.remove('btn-primary');
+      } else {
+        nextBtn.textContent = '下一步';
+        nextBtn.classList.add('btn-primary');
+        nextBtn.classList.remove('btn-success');
+      }
+
+      document.getElementById('intro-page-info').textContent =
+        n + ' / ' + TOTAL_INTRO_SLIDES;
+    }
+
+    document.getElementById('btn-intro-prev').addEventListener('click', function() {
+      if (introCurrentSlide > 1) goToIntroSlide(introCurrentSlide - 1);
+    });
+
+    document.getElementById('btn-intro-next').addEventListener('click', function() {
+      if (introCurrentSlide < TOTAL_INTRO_SLIDES) {
+        goToIntroSlide(introCurrentSlide + 1);
+      } else {
+        hideModal('intro-modal');
+      }
+    });
+
+    // Keyboard navigation
+    document.addEventListener('keydown', function(e) {
+      var overlay = document.getElementById('intro-modal');
+      if (overlay && overlay.style.display === 'flex') {
+        if (e.key === 'ArrowLeft' && introCurrentSlide > 1) {
+          goToIntroSlide(introCurrentSlide - 1);
+        } else if (e.key === 'ArrowRight' && introCurrentSlide < TOTAL_INTRO_SLIDES) {
+          goToIntroSlide(introCurrentSlide + 1);
+        } else if (e.key === 'Escape') {
+          hideModal('intro-modal');
+        }
+      }
     });
 
     // ── Start experiment ──
