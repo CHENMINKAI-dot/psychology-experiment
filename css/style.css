@@ -645,14 +645,11 @@ body::after {
 
 /* Fogged node */
 .map-node.fogged .node-circle {
-  fill: #0a0401;
+  fill: #1a0e05;
+  stroke: #5a4830;
   stroke-width: 2.5;
-}
-
-/* Fogged non-selectable: silver ring + glow */
-.map-node.fogged:not(.selectable) .node-circle {
-  stroke: #ffffff;
-  filter: url(#silver-glow);
+  filter: none;
+  opacity: 0.7;
 }
 
 /* Fogged nodes: hide portrait (question mark is shown instead) */
@@ -686,7 +683,7 @@ body::after {
 
 /* Node 0 (starting point) */
 .map-node.node-0 .node-circle {
-  fill: #0a0401;
+  fill: #6a4a10;
   stroke: var(--gold-light);
   stroke-width: 3.5;
   filter: drop-shadow(0 0 8px rgba(240, 216, 120, 0.4));
