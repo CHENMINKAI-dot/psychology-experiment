@@ -651,7 +651,7 @@ body::after {
 
 /* Fogged non-selectable: silver ring + glow */
 .map-node.fogged:not(.selectable) .node-circle {
-  stroke: #a8a8c0;
+  stroke: #b0b0b0;
   filter: url(#silver-glow);
 }
 
@@ -686,7 +686,7 @@ body::after {
 
 /* Node 0 (starting point) */
 .map-node.node-0 .node-circle {
-  fill: #6a4a10;
+  fill: #0a0401;
   stroke: var(--gold-light);
   stroke-width: 3.5;
   filter: drop-shadow(0 0 8px rgba(240, 216, 120, 0.4));
