@@ -215,7 +215,7 @@
 
     // ── Image preloading ──
     const imagesToPreload = [
-      'assets/勇者与巨龙_游戏标题.webp',
+      'assets/勇者与巨龙_游戏标题.webp?v=2',
       'assets/像素风勇者斗巨龙_游戏封面_金红勇者.webp',
       'assets/landing-menu-frame-hd-1.webp',
       'assets/DNF风格黑暗城堡背景_横版.webp',
