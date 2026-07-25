@@ -36,9 +36,8 @@ const PlanExecutionPhase = {
     // Update position on map
     GameState.currentPosition = nodeId;
 
-    // Reveal the node and its connections
+    // Reveal the node
     GameState.revealNode(nodeId);
-    node.connected.forEach(id => GameState.revealNode(id));
     node.visited = true;
 
     // Re-render map with current position
