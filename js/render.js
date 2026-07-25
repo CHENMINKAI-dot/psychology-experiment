@@ -178,6 +178,23 @@ const MapRenderer = {
     filter.appendChild(blur); filter.appendChild(merge);
     defs.appendChild(filter);
 
+    // Silver glow filter for unrevealed non-selectable nodes
+    const silverFilter = document.createElementNS('http://www.w3.org/2000/svg', 'filter');
+    silverFilter.setAttribute('id', 'silver-glow');
+    silverFilter.setAttribute('x', '-50%'); silverFilter.setAttribute('y', '-50%');
+    silverFilter.setAttribute('width', '200%'); silverFilter.setAttribute('height', '200%');
+    const silverBlur = document.createElementNS('http://www.w3.org/2000/svg', 'feGaussianBlur');
+    silverBlur.setAttribute('stdDeviation', '2.5');
+    silverBlur.setAttribute('result', 'blur');
+    const silverMerge = document.createElementNS('http://www.w3.org/2000/svg', 'feMerge');
+    const sm1 = document.createElementNS('http://www.w3.org/2000/svg', 'feMergeNode');
+    sm1.setAttribute('in', 'blur');
+    const sm2 = document.createElementNS('http://www.w3.org/2000/svg', 'feMergeNode');
+    sm2.setAttribute('in', 'SourceGraphic');
+    silverMerge.appendChild(sm1); silverMerge.appendChild(sm2);
+    silverFilter.appendChild(silverBlur); silverFilter.appendChild(silverMerge);
+    defs.appendChild(silverFilter);
+
     this.svg.appendChild(defs);
   },
 

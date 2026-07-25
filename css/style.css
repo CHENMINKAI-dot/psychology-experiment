@@ -646,9 +646,13 @@ body::after {
 /* Fogged node */
 .map-node.fogged .node-circle {
   fill: #0a0401;
-  stroke: #5a4830;
   stroke-width: 2.5;
-  filter: none;
+}
+
+/* Fogged non-selectable: silver ring + glow */
+.map-node.fogged:not(.selectable) .node-circle {
+  stroke: #a8a8c0;
+  filter: url(#silver-glow);
 }
 
 /* Fogged nodes: hide portrait (question mark is shown instead) */
