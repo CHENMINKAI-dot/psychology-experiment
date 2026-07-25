@@ -211,7 +211,7 @@ const MapRenderer = {
       } else {
         // Fogged: show black placeholder so selectable blink is visible
         portrait.style.display = '';
-        portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+        portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==');
       }
       g.appendChild(portrait);
     }
@@ -254,7 +254,7 @@ const MapRenderer = {
     } else if (!node.revealed) {
       g.classList.add('fogged');
       if (portrait) {
-        portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==');
+        portrait.setAttribute('href', 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAX+XDSwAAAABJRU5ErkJggg==');
         portrait.style.display = '';
       }
     } else if (node.priestType) {
