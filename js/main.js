@@ -358,7 +358,10 @@
       const grid = document.getElementById('intro-priest-grid');
       if (!grid || typeof PRIEST_TYPES === 'undefined') return;
 
-      PRIEST_TYPES.forEach(function(priest) {
+      // Shuffle to avoid revealing any ordering (matching in-game behavior)
+      var shuffledPriests = shuffle(PRIEST_TYPES.slice());
+
+      shuffledPriests.forEach(function(priest) {
         var card = document.createElement('div');
         card.className = 'tutorial-priest-card';
 
