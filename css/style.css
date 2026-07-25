@@ -699,21 +699,22 @@ body::after {
   50% { stroke-opacity: 0.3; stroke-width: 10; }
 }
 
-/* Selectable nodes 鈥?default: thick dashed circle pulse (for fogged nodes w/o portrait) */
+/* Selectable nodes — solid amber ring with glow pulse */
 .map-node.selectable .node-circle {
   stroke: var(--gold-light) !important;
   stroke-width: 5 !important;
-  stroke-dasharray: 10 6;
-  animation: selectable-pulse 1.2s ease-in-out infinite;
+  stroke-dasharray: none;
+  filter: url(#glow);
+  animation: selectable-pulse 1.0s ease-in-out infinite;
 }
 
 .map-node.selectable {
-  filter: drop-shadow(0 0 6px rgba(240, 216, 120, 0.55));
+  filter: drop-shadow(0 0 12px rgba(240, 216, 120, 0.65));
 }
 
 @keyframes selectable-pulse {
-  0%, 100% { stroke-opacity: 0.3; }
-  50% { stroke-opacity: 1; }
+  0%, 100% { stroke: rgba(240, 216, 120, 0.35); stroke-width: 4; }
+  50% { stroke: rgba(240, 216, 120, 1); stroke-width: 5; }
 }
 
 /* Override for revealed selectable nodes: no dashed ring, portrait blinks instead */

@@ -296,13 +296,6 @@ function buildFixedMap(trialIndex) {
     }
   });
 
-  // Reveal root's connected nodes (layer 1)
-  const rootNode = nodes.find(n => n.id === 0);
-  rootNode.connected.forEach(id => {
-    const n = nodes.find(x => x.id === id);
-    if (n) n.revealed = true;
-  });
-
   return nodes;
 }
 
