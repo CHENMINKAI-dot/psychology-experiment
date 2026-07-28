@@ -106,9 +106,11 @@ const PlanExecutionPhase = {
     // Record result
     GameState.recordPriestResult({
       nodeId,
+      positionCode: getNodePositionCode(nodeId),
       priestType: node.priestType,
       sigma,
       sliderTheta: theta,
+      thetaRange: { lower: -theta, upper: theta },
       intervalWidth: (2 * theta) / 360,
       trueSeedPosition: trueSeed,
       hit,

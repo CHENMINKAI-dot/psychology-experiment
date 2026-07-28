@@ -55,6 +55,30 @@ const FIXED_LAYOUT = {
   },
 };
 
+// Stable position codes for behavioral analysis. The code follows the path
+// from ROOT using the map's directional labels at each layer.
+const NODE_POSITION_CODES = Object.freeze({
+  0: 'ROOT',
+  1: 'L1', 2: 'R1',
+  3: 'L1U2', 4: 'L1D2', 5: 'R1U2', 6: 'R1R2',
+  7: 'L1U2L3', 8: 'L1U2U3',
+  9: 'L1D2L3', 10: 'L1D2D3',
+  11: 'R1U2U3', 12: 'R1U2R3',
+  13: 'R1R2R3', 14: 'R1R2D3',
+  15: 'L1U2L3L4', 16: 'L1U2L3D4',
+  17: 'L1U2U3U4', 18: 'L1U2U3L4',
+  19: 'L1D2L3L4', 20: 'L1D2L3D4',
+  21: 'L1D2D3R4', 22: 'L1D2D3D4',
+  23: 'R1U2U3U4', 24: 'R1U2U3L4',
+  25: 'R1U2R3U4', 26: 'R1U2R3R4',
+  27: 'R1R2R3R4', 28: 'R1R2R3D4',
+  29: 'R1R2D3L4', 30: 'R1R2D3D4',
+});
+
+function getNodePositionCode(nodeId) {
+  return NODE_POSITION_CODES[nodeId] || `NODE_${nodeId}`;
+}
+
 /**
  * Get layer from node ID (0 = root, 1-4)
  */
@@ -111,8 +135,13 @@ const GameState = {
       trialNumber: this.currentTrial + 1,
       timestamp: new Date().toISOString(),
       priestLayout: {},
-      phase1: { steps: [], revealedNodes: [] },
-      phase2: { plannedRoute: [] },
+      phase1: {
+        steps: [],
+        revealedNodes: [],
+        explorationOrder: [],
+        nodeTypesByPosition: {},
+      },
+      phase2: { plannedRoute: [], plannedRouteDetails: [] },
       phase3: { trials: [] },
       phase4: { totalCombatPower: 0, dragonDamage: 0, goldEarned: 0 },
     };
@@ -176,17 +205,27 @@ const GameState = {
 
   moveToNode(targetId) {
     const fromId = this.currentPosition;
-    this.exploredPath.push({ from: fromId, to: targetId, timestamp: now() });
+    const timestamp = now();
+    const step = this.exploredPath.length + 1;
+    this.exploredPath.push({ from: fromId, to: targetId, timestamp });
+    this.currentTrialData.phase1.explorationOrder.push({
+      step,
+      nodeId: targetId,
+      positionCode: getNodePositionCode(targetId),
+      fromNodeId: fromId,
+      fromPositionCode: getNodePositionCode(fromId),
+      timestamp,
+    });
     this.currentPosition = targetId;
     const node = this.getNode(targetId);
     node.visited = true;
     this.revealNode(targetId);
     this.stepsRemaining--;
     if (this.stepsRemaining <= 0) {
-      this.currentTrialData.phase1 = {
+      Object.assign(this.currentTrialData.phase1, {
         steps: [...this.exploredPath],
         revealedNodes: this.nodes.filter(n => n.revealed).map(n => n.id),
-      };
+      });
     }
   },
 
@@ -198,11 +237,26 @@ const GameState = {
   setPlannedRoute(route) {
     this.plannedRoute = [...route];
     this.currentTrialData.phase2.plannedRoute = [...route];
+    this.currentTrialData.phase2.plannedRouteDetails = route.map((nodeId, index) => ({
+      order: index + 1,
+      nodeId,
+      positionCode: getNodePositionCode(nodeId),
+    }));
   },
 
   recordPriestResult(result) {
-    this.priestResults.push(result);
-    this.currentTrialData.phase3.trials.push(result);
+    const enrichedResult = { ...result };
+    if (!enrichedResult.positionCode) {
+      enrichedResult.positionCode = getNodePositionCode(enrichedResult.nodeId);
+    }
+    if (!enrichedResult.thetaRange && Number.isFinite(enrichedResult.sliderTheta)) {
+      enrichedResult.thetaRange = {
+        lower: -enrichedResult.sliderTheta,
+        upper: enrichedResult.sliderTheta,
+      };
+    }
+    this.priestResults.push(enrichedResult);
+    this.currentTrialData.phase3.trials.push(enrichedResult);
     if (result.hit) this.combatPower += result.gain;
     this.executionIndex++;
   },
@@ -220,6 +274,7 @@ const GameState = {
     this.currentTrialData.priestLayout = {};
     this.nodes.forEach(n => {
       if (n.priestType) this.currentTrialData.priestLayout[n.id] = n.priestType;
+      this.currentTrialData.phase1.nodeTypesByPosition[getNodePositionCode(n.id)] = n.priestType || null;
     });
     this.allTrialsData.push(this.currentTrialData);
     saveToLocalStorage();

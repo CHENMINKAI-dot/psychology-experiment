@@ -2,6 +2,11 @@
    data.js — 数据记录与导出
    ============================================================ */
 
+function csvEscape(value) {
+  const text = value === null || value === undefined ? '' : String(value);
+  return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
 const DataManager = {
   /**
    * Export all trial data as a downloadable JSON file
@@ -44,11 +49,26 @@ const DataManager = {
       'priest3_type', 'priest3_sigma', 'priest3_theta', 'priest3_seed', 'priest3_hit', 'priest3_gain',
       'priest4_type', 'priest4_sigma', 'priest4_theta', 'priest4_seed', 'priest4_hit', 'priest4_gain',
       'total_combat_power', 'dragon_damage', 'gold_earned', 'exploration_steps',
+      'exploration_order_codes', 'node_types_by_position', 'planned_route_codes',
+      'priest1_position_code', 'priest1_theta_lower', 'priest1_theta_upper',
+      'priest2_position_code', 'priest2_theta_lower', 'priest2_theta_upper',
+      'priest3_position_code', 'priest3_theta_lower', 'priest3_theta_upper',
+      'priest4_position_code', 'priest4_theta_lower', 'priest4_theta_upper',
     ].join(','));
 
     // Data rows
     GameState.allTrialsData.forEach(trial => {
-      const priests = trial.phase3.trials;
+      const priests = trial.phase3.trials || [];
+      const explorationOrder = trial.phase1.explorationOrder || [];
+      const nodeTypesByPosition = trial.phase1.nodeTypesByPosition || {};
+      const plannedRouteDetails = trial.phase2.plannedRouteDetails || [];
+      const routeCodes = plannedRouteDetails.map(item => item.positionCode);
+      const thetaDetails = [0, 1, 2, 3].map(index => {
+        const priest = priests[index] || {};
+        const theta = Number.isFinite(priest.sliderTheta) ? priest.sliderTheta : '';
+        const range = priest.thetaRange || { lower: theta === '' ? '' : -theta, upper: theta };
+        return [priest.positionCode || '', range.lower, range.upper];
+      });
       const row = [
         GameState.subjectId,
         trial.trialNumber,
@@ -56,9 +76,13 @@ const DataManager = {
         trial.phase4.totalCombatPower,
         trial.phase4.dragonDamage,
         trial.phase4.goldEarned,
-        trial.phase1.steps.length,
+        (trial.phase1.steps || []).length,
+        explorationOrder.map(item => item.positionCode || getNodePositionCode(item.nodeId)).join('>'),
+        JSON.stringify(nodeTypesByPosition),
+        routeCodes.join('>'),
+        ...thetaDetails.flat(),
       ];
-      rows.push(row.join(','));
+      rows.push(row.map(csvEscape).join(','));
     });
 
     const csv = rows.join('\n');
