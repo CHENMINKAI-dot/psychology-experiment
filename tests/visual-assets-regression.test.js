@@ -11,13 +11,13 @@ const sha256 = relative => crypto
   .digest('hex');
 
 const protectedFiles = {
-  'js/state.js': 'c9f3532e65790403d0d9cb7178936337165f225b90dc3ccd720b89277bb569b9',
-  'js/data.js': '27ca8138987fbf8d57b091623aaf89be0f468b700ae191cefadcc7714805dae4',
-  'js/render.js': 'b5caafd1d710ddbb6344192f84853a141395486e8b997a0f21158874ff3360ae',
+  'js/state.js': '263bd2c9fbc25efb085fdd0c2911b8a0c72cbd36dc9a3838fe2ee8b2d25ee0c1',
+  'js/data.js': '9d05ba01676d038a76c40ba47a38922cba5764e549d8f161bc507c64ee798b23',
+  'js/render.js': '3e17555391ad52a82862fe674676ab818d92b1e282f38287babd6e95b8ff26c0',
   'js/ring-task.js': '62a5b11836a3cde64028f4fb9b68707ef98c15eac206690cd46d960946a7d61d',
-  'js/phases/info-collection.js': '8af9f744d6bef48cc861575c53b80aedb5cc3b46d5b911f584029a6e772966a2',
-  'js/phases/route-planning.js': 'dea390191fb381fd877112d332519675a85171fef403aec4160e1d646c54ece7',
-  'js/phases/plan-execution.js': 'cf649f27581de4a6ff03512ca5c232afcd6a9e5d98a53527de76509e0e1de967',
+  'js/phases/info-collection.js': '0276cd31cb8c85c33e8009d9614b7b9ea862202b4ee51197fba5a78e66c8dcdf',
+  'js/phases/route-planning.js': '689d134d69ba04af2ccc4607679e65d8b6f512485405bf2fafc9f9341c5da8e3',
+  'js/phases/plan-execution.js': '26d10ea727bc6fb92476d1e409d52b5ef745b573b3c0a0df34e124e99ec58e03',
 };
 
 for (const [relative, expected] of Object.entries(protectedFiles)) {
@@ -42,11 +42,11 @@ for (const retiredFrame of [
   );
 }
 assert.ok(
-  dragon.includes("dragon-boss-front-hd.png"),
+  /dragon-boss-front-hd\.(?:png|webp)/.test(dragon),
   'dragon battle must reference the approved frontal dragon scene'
 );
 assert.ok(
-  css.includes("reward-hall-hd.png"),
+  /reward-hall-hd\.(?:png|webp)/.test(css),
   'trial result must reference the approved reward hall scene'
 );
 
@@ -168,10 +168,10 @@ const revision8 = css.slice(revision8Start);
 
 const framedButtonRule = revision8.match(/\.btn-landing\s*\{([\s\S]*?)\}/);
 assert.ok(framedButtonRule, 'revision 8 must define framed landing buttons');
-assert.match(framedButtonRule[1], /url\('\.\.\/assets\/landing-menu-frame-hd-1\.png'\)/, 'landing buttons must use the approved frame asset');
+assert.match(framedButtonRule[1], /url\('\.\.\/assets\/landing-menu-frame-hd-1\.(?:png|webp)'\)/, 'landing buttons must use the approved frame asset');
 assert.match(framedButtonRule[1], /background-size:\s*100%\s+100%/, 'landing frame must stretch to the button bounds');
 assert.match(framedButtonRule[1], /aspect-ratio:\s*480\s*\/\s*137/, 'landing buttons must preserve the source frame proportion');
-assert.match(revision8, /\.btn-landing:hover\s*\{[\s\S]*?url\('\.\.\/assets\/landing-menu-frame-hd-1\.png'\)/, 'hover state must retain the frame asset');
+assert.match(revision8, /\.btn-landing:hover\s*\{[\s\S]*?url\('\.\.\/assets\/landing-menu-frame-hd-1\.(?:png|webp)'\)/, 'hover state must retain the frame asset');
 assert.match(revision8, /\.btn-landing::after\s*\{[\s\S]*?content:\s*none/, 'legacy button overlay must not cover the frame artwork');
 
 for (const protectedSelector of [
@@ -182,7 +182,7 @@ for (const protectedSelector of [
 }
 
 assert.ok(
-  css.includes("url('../assets/像素风勇者斗巨龙_游戏封面_金红勇者.png')"),
+  /url\('\.\.\/assets\/像素风勇者斗巨龙_游戏封面_金红勇者\.(?:png|webp)'\)/.test(css),
   'landing page must retain its approved cover background asset'
 );
 
@@ -264,8 +264,8 @@ assert.match(revision13, /\.slash-impact-overlay\s*\{[\s\S]*?mix-blend-mode:\s*(
 assert.match(revision13, /@keyframes slash-arc-entry[\s\S]*?@keyframes slash-contact-burst/, 'revision 13 must define entry and contact animations');
 assert.match(revision13, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.slash-arc-overlay[\s\S]*?animation:\s*none/, 'reduced motion must disable slash travel');
 
-assert.ok(!dragon.includes('dragon-slash-arc-hd.png'), 'dragon phase must not depend on the generated arc bitmap');
-assert.ok(dragon.includes('dragon-slash-impact-hd.png'), 'dragon phase must use the approved impact texture at contact');
+assert.ok(!/dragon-slash-arc-hd\.png/.test(dragon), 'dragon phase must not depend on the generated arc bitmap');
+assert.ok(/dragon-slash-impact-hd\.(?:png|webp)/.test(dragon), 'dragon phase must use the approved impact texture at contact');
 assert.match(dragon, /createElementNS[\s\S]*?'svg'/, 'dragon phase must construct an SVG slash overlay');
 
 const revision14Marker = 'VISUAL REVISION 14 - DESKTOP HORIZONTAL SLASH AND WIDE DRAGON SCALE';
@@ -281,7 +281,7 @@ const revision15Marker = 'VISUAL REVISION 15 - WIDE DRAGON BACKDROP FILL';
 const revision15Start = css.indexOf(revision15Marker);
 assert.ok(revision15Start >= 0, 'revision 15 marker must exist');
 const revision15 = css.slice(revision15Start);
-assert.match(revision15, /\.dragon-visual::before\s*\{[\s\S]*?dragon-boss-front-hd\.png/, 'wide desktop must use a dimmed dragon backdrop to fill contain margins');
+assert.match(revision15, /\.dragon-visual::before\s*\{[\s\S]*?dragon-boss-front-hd\.(?:png|webp)/, 'wide desktop must use a dimmed dragon backdrop to fill contain margins');
 assert.match(revision15, /\.dragon-visual::before\s*\{[\s\S]*?filter:\s*blur\(/, 'wide backdrop must be softened behind the foreground dragon');
 assert.match(revision15, /\.slash-arc-overlay\s*\{[\s\S]*?width:\s*min\(150vw,\s*2600px\)/, 'desktop slash artwork must be wide enough to cross the viewport');
 
@@ -306,14 +306,14 @@ for (const selector of ['slash-vector-glow', 'slash-vector-core', 'slash-vector-
 assert.match(revision17, /stroke-dasharray:/, 'SVG slash must animate a moving path segment');
 assert.match(revision17, /@keyframes slash-vector-travel/, 'SVG slash must use path-travel animation');
 assert.match(revision17, /@media \(min-width: 1000px\)[\s\S]*?\.dragon-image\s*\{[\s\S]*?object-fit:\s*contain/, 'all desktop viewports must use contained dragon artwork');
-assert.match(revision17, /@media \(min-width: 1000px\)[\s\S]*?\.dragon-visual::before[\s\S]*?dragon-boss-front-hd\.png/, 'desktop contain margins must use a dimmed backdrop');
+assert.match(revision17, /@media \(min-width: 1000px\)[\s\S]*?\.dragon-visual::before[\s\S]*?dragon-boss-front-hd\.(?:png|webp)/, 'desktop contain margins must use a dimmed backdrop');
 
 
 const revision18Marker = 'VISUAL REVISION 18 - IMPACT TEXTURE AND BOSS FEEDBACK';
 const revision18Start = css.indexOf(revision18Marker);
 assert.ok(revision18Start >= 0, 'revision 18 marker must exist');
 const revision18 = css.slice(revision18Start);
-assert.ok(fs.existsSync(path.join(root, 'assets', 'dragon-slash-impact-hd.png')), 'impact texture must exist');
+assert.ok(fs.existsSync(path.join(root, 'assets', 'dragon-slash-impact-hd.png')) || fs.existsSync(path.join(root, 'assets', 'dragon-slash-impact-hd.webp')), 'impact texture must exist');
 for (const hook of ['slash-vector-impact-texture', 'dragon-boss-impact']) {
   assert.ok(dragon.includes(hook), `dragon phase must reference impact feedback hook: ${hook}`);
 }

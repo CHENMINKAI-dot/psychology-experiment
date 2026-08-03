@@ -3,6 +3,7 @@ const vm = require('vm');
 const path = require('path');
 const assert = require('assert');
 
+const scheduleSource = fs.readFileSync(path.resolve(__dirname, '..', 'js', 'fixed-experiment-schedule.js'), 'utf8');
 const source = fs.readFileSync(path.resolve(__dirname, '..', 'js', 'state.js'), 'utf8');
 const context = vm.createContext({
   console,
@@ -18,6 +19,7 @@ const context = vm.createContext({
   saveToLocalStorage: () => {},
   localStorage: { setItem() {}, removeItem() {} },
 });
+vm.runInContext(scheduleSource, context, { filename: 'fixed-experiment-schedule.js' });
 vm.runInContext(source, context, { filename: 'state.js' });
 const GameState = vm.runInContext('GameState', context);
 
@@ -26,7 +28,9 @@ GameState.onStateChange = null;
 GameState.initTrial();
 GameState.moveToNode(1);
 GameState.setPlannedRoute([1, 3, 7, 15]);
-GameState.recordPriestResult({ nodeId: 1, priestType: 'A', sliderTheta: 42 });
+const fixedTrial = vm.runInContext('FIXED_EXPERIMENT_SCHEDULE.trials[0]', context);
+const fixedTypeAtNode1 = fixedTrial.priestAssignments['1'];
+GameState.recordPriestResult({ nodeId: 1, priestType: fixedTypeAtNode1, sliderTheta: 42 });
 GameState.finalizeTrial();
 
 const trial = GameState.allTrialsData[0];
@@ -43,7 +47,8 @@ assert.deepStrictEqual(JSON.parse(JSON.stringify(trial.phase2.plannedRouteDetail
   nodeId: 15,
   positionCode: 'L1U2L3L4',
 });
-assert.strictEqual(trial.phase1.nodeTypesByPosition.L1, 'A');
+assert.strictEqual(trial.scheduleVersion, 'fixed-v1');
+assert.strictEqual(trial.phase1.nodeTypesByPosition.L1, fixedTypeAtNode1);
 assert.strictEqual(trial.phase3.trials[0].positionCode, 'L1');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(trial.phase3.trials[0].thetaRange)), { lower: -42, upper: 42 });
 console.log('PASS: trial behavior data is recorded at runtime');

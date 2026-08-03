@@ -134,6 +134,7 @@ const GameState = {
       subjectId: this.subjectId,
       trialNumber: this.currentTrial + 1,
       timestamp: new Date().toISOString(),
+      scheduleVersion: FIXED_EXPERIMENT_SCHEDULE.version,
       priestLayout: {},
       phase1: {
         steps: [],
@@ -149,7 +150,7 @@ const GameState = {
     this.currentPosition = 0;
     this.combatPower = 0;
 
-    // Build nodes from fixed layout + shuffled priest assignments
+    // Build nodes from the fixed layout and pre-generated experiment materials
     this.nodes = buildFixedMap(this.currentTrial);
     this.nodeMap = {};
     this.nodes.forEach(n => { this.nodeMap[n.id] = n; });
@@ -295,20 +296,12 @@ const GameState = {
 };
 
 /**
- * Build map from fixed layout + random priest assignments
+ * Build map from fixed layout + pre-generated priest assignments.
+ * The schedule is created once offline and shared by every participant.
  */
 function buildFixedMap(trialIndex) {
   const nodes = [];
-
-  // Shuffle which priest types get 8 vs 7 (distribution 8-8-7-7 is fixed,
-  // but which type gets which count is randomized per trial)
-  const types = shuffle(['A', 'B', 'C', 'D']);
-  const assignments = [
-    ...Array(8).fill(types[0]), ...Array(8).fill(types[1]),
-    ...Array(7).fill(types[2]), ...Array(7).fill(types[3]),
-  ];
-  const shuffled = shuffle(assignments);
-  let priestIdx = 0;
+  const trialSchedule = getFixedExperimentTrial(trialIndex);
 
   for (const [idStr, def] of Object.entries(FIXED_LAYOUT.nodes)) {
     const id = parseInt(idStr);
@@ -320,7 +313,7 @@ function buildFixedMap(trialIndex) {
       layer,
       row: def.row,
       col: def.col,
-      priestType: isRoot ? null : shuffled[priestIdx++],
+      priestType: isRoot ? null : trialSchedule.priestAssignments[String(id)],
       sigma: null,
       parent: null,
       children: [...def.children],

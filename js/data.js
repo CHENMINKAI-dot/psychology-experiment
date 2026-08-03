@@ -16,6 +16,7 @@ const DataManager = {
       experimentName: '心理学实验 — 祭司祈福与巨龙挑战',
       subjectId: GameState.subjectId,
       exportTime: new Date().toISOString(),
+      scheduleVersion: FIXED_EXPERIMENT_SCHEDULE.version,
       totalTrials: GameState.allTrialsData.length,
       totalGold: GameState.gold,
       trials: GameState.allTrialsData,
@@ -44,7 +45,7 @@ const DataManager = {
 
     // Header
     rows.push([
-      'subjectId', 'trial', 'priest1_type', 'priest1_sigma', 'priest1_theta', 'priest1_seed', 'priest1_hit', 'priest1_gain',
+      'subjectId', 'trial', 'schedule_version', 'priest1_type', 'priest1_sigma', 'priest1_theta', 'priest1_seed', 'priest1_hit', 'priest1_gain',
       'priest2_type', 'priest2_sigma', 'priest2_theta', 'priest2_seed', 'priest2_hit', 'priest2_gain',
       'priest3_type', 'priest3_sigma', 'priest3_theta', 'priest3_seed', 'priest3_hit', 'priest3_gain',
       'priest4_type', 'priest4_sigma', 'priest4_theta', 'priest4_seed', 'priest4_hit', 'priest4_gain',
@@ -72,6 +73,7 @@ const DataManager = {
       const row = [
         GameState.subjectId,
         trial.trialNumber,
+        trial.scheduleVersion || FIXED_EXPERIMENT_SCHEDULE.version,
         ...priests.flatMap(p => [p.priestType, p.sigma, p.sliderTheta, p.trueSeedPosition, p.hit ? 1 : 0, p.gain]),
         trial.phase4.totalCombatPower,
         trial.phase4.dragonDamage,

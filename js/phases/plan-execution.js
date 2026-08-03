@@ -96,8 +96,12 @@ const PlanExecutionPhase = {
     const sigma = node.sigma;
     const reactionTime = now() - this.taskStartTime;
 
-    // Sample true seed position
-    const trueSeed = sampleSeedPosition(sigma);
+    // Read the pre-generated seed position for this trial and map node.
+    const trialSchedule = getFixedExperimentTrial(GameState.currentTrial);
+    const trueSeed = trialSchedule.seedPositions[String(nodeId)];
+    if (!Number.isFinite(trueSeed)) {
+      throw new Error(`Missing fixed seed position for trial ${GameState.currentTrial + 1}, node ${nodeId}.`);
+    }
 
     // Check hit
     const hit = Math.abs(trueSeed) <= theta;
