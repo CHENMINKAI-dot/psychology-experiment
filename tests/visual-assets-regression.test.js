@@ -11,11 +11,11 @@ const sha256 = relative => crypto
   .digest('hex');
 
 const protectedFiles = {
-  'js/state.js': '263bd2c9fbc25efb085fdd0c2911b8a0c72cbd36dc9a3838fe2ee8b2d25ee0c1',
+  'js/state.js': 'e80cd78ebd3fa26b338f868c9c10f2196a44d3cddbc38c5cad48300eacfbc823',
   'js/data.js': '9d05ba01676d038a76c40ba47a38922cba5764e549d8f161bc507c64ee798b23',
   'js/render.js': '3e17555391ad52a82862fe674676ab818d92b1e282f38287babd6e95b8ff26c0',
   'js/ring-task.js': '62a5b11836a3cde64028f4fb9b68707ef98c15eac206690cd46d960946a7d61d',
-  'js/phases/info-collection.js': '0276cd31cb8c85c33e8009d9614b7b9ea862202b4ee51197fba5a78e66c8dcdf',
+  'js/phases/info-collection.js': '1cf2012872625ec8ed508a02778eb40af8a2d9757ba06e720b525bd1ebeab612',
   'js/phases/route-planning.js': '689d134d69ba04af2ccc4607679e65d8b6f512485405bf2fafc9f9341c5da8e3',
   'js/phases/plan-execution.js': '26d10ea727bc6fb92476d1e409d52b5ef745b573b3c0a0df34e124e99ec58e03',
 };

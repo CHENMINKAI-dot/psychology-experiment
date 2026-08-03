@@ -1,4 +1,4 @@
-﻿# 试次行为数据记录设计
+# 试次行为数据记录设计
 
 ## 目标
 在不改变实验流程、界面和奖励逻辑的前提下，补充每一轮的可分析行为数据：
@@ -58,8 +58,8 @@ phase3: {
 
 ## 记录时机
 
-- 点击节点成功后：立即追加 `explorationOrder`；无效点击不进入 `explorationOrder`；
-- 信息收集步数耗尽时：生成完整 `nodeTypesByPosition`；
+- 节点完成 3 秒揭示后：追加 `explorationOrder` 并更新 `steps`、`revealedNodes`；无效点击不进入 `explorationOrder`；
+- 用户进入路线规划时：封存当前 `explorationOrder`、`steps` 和 `revealedNodes`；
 - 路线完成时：同时保存数值路线和 `plannedRouteDetails`；
 - 提交每位祭司的 θ 时：记录 `positionCode` 和 `thetaRange`；
 - JSON 自动包含新增结构；CSV 增加探索顺序、节点类型、路线编码和四位祭司的 θ 上下界列。

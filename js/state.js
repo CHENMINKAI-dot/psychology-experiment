@@ -118,7 +118,7 @@ const GameState = {
   nodes: [],
   nodeMap: {},
   currentPosition: 0,
-  stepsRemaining: INFO_STEPS,
+  explorationCount: 0,
   exploredPath: [],
   plannedRoute: [],
   executionIndex: 0,
@@ -155,7 +155,7 @@ const GameState = {
     this.nodeMap = {};
     this.nodes.forEach(n => { this.nodeMap[n.id] = n; });
 
-    this.stepsRemaining = INFO_STEPS;
+    this.explorationCount = 0;
     this.exploredPath = [];
     this.plannedRoute = [];
     this.executionIndex = 0;
@@ -221,13 +221,16 @@ const GameState = {
     const node = this.getNode(targetId);
     node.visited = true;
     this.revealNode(targetId);
-    this.stepsRemaining--;
-    if (this.stepsRemaining <= 0) {
-      Object.assign(this.currentTrialData.phase1, {
-        steps: [...this.exploredPath],
-        revealedNodes: this.nodes.filter(n => n.revealed).map(n => n.id),
-      });
-    }
+    this.explorationCount++;
+    this.recordInfoCollectionSnapshot();
+  },
+
+  recordInfoCollectionSnapshot() {
+    if (!this.currentTrialData) return;
+    Object.assign(this.currentTrialData.phase1, {
+      steps: [...this.exploredPath],
+      revealedNodes: this.nodes.filter(n => n.revealed).map(n => n.id),
+    });
   },
 
   revealNode(nodeId) {
@@ -272,6 +275,7 @@ const GameState = {
   },
 
   finalizeTrial() {
+    this.recordInfoCollectionSnapshot();
     this.currentTrialData.priestLayout = {};
     this.nodes.forEach(n => {
       if (n.priestType) this.currentTrialData.priestLayout[n.id] = n.priestType;

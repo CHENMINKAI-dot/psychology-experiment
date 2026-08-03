@@ -7,7 +7,6 @@ const scheduleSource = fs.readFileSync(path.resolve(__dirname, '..', 'js', 'fixe
 const source = fs.readFileSync(path.resolve(__dirname, '..', 'js', 'state.js'), 'utf8');
 const context = vm.createContext({
   console,
-  INFO_STEPS: 18,
   PRIEST_TYPES: [
     { id: 'A', sigma: 50 },
     { id: 'B', sigma: 60 },
