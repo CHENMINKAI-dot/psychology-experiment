@@ -1,4 +1,4 @@
-﻿const fs = require('fs');
+const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const assert = require('assert');
@@ -15,7 +15,7 @@ const protectedFiles = {
   'js/data.js': '9d05ba01676d038a76c40ba47a38922cba5764e549d8f161bc507c64ee798b23',
   'js/render.js': '3e17555391ad52a82862fe674676ab818d92b1e282f38287babd6e95b8ff26c0',
   'js/ring-task.js': '62a5b11836a3cde64028f4fb9b68707ef98c15eac206690cd46d960946a7d61d',
-  'js/phases/info-collection.js': '042dd8b145fc39c6c03f7283b950aadee5347e10c8ca3edeb0975ca8a9b7d481',
+  'js/phases/info-collection.js': 'bb58fa29a9af897611fea9110f1817cea793ad80aea1ad7c30358ba260debb9c',
   'js/phases/route-planning.js': '689d134d69ba04af2ccc4607679e65d8b6f512485405bf2fafc9f9341c5da8e3',
   'js/phases/plan-execution.js': '26d10ea727bc6fb92476d1e409d52b5ef745b573b3c0a0df34e124e99ec58e03',
 };

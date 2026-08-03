@@ -20,6 +20,7 @@ assert.ok(phase.includes('btn-to-planning'), 'planning must be available before 
 assert.ok(phase.includes('planningRequested'), 'planning clicks during a reveal must be queued');
 assert.doesNotMatch(phase, /exploredCount|remainingSeconds|statusText/, 'info panel must not show exploration or countdown text');
 assert.ok(phase.includes('priest_c.webp'), 'original priest legend must remain in the info panel');
+assert.match(phase, /flex-direction:column[\s\S]*priest_c\.webp[\s\S]*btn-to-planning/, 'info panel must stack priest legend above planning button');
 assert.ok(index.includes('等待 3 秒') || index.includes('等待3秒'), 'tutorial must explain the three-second reveal delay');
 assert.doesNotMatch(index, /共18步|合理分配步数/, 'tutorial must not describe the removed 18-step limit');
 assert.ok(dataSpec.includes('用户进入路线规划时'), 'data design must snapshot on transition to planning');

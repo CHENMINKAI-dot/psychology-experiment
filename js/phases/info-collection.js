@@ -92,15 +92,17 @@ const InfoCollectionPhase = {
     if (!infoPanel) return;
 
     infoPanel.innerHTML = `
-      <div style="display:flex;align-items:center;gap:6px;">
-        <img src="assets/priests/priest_c.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-c);">
-        <img src="assets/priests/priest_a.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-a);">
-        <img src="assets/priests/priest_d.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-d);">
-        <img src="assets/priests/priest_b.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-b);">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <img src="assets/priests/priest_c.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-c);">
+          <img src="assets/priests/priest_a.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-a);">
+          <img src="assets/priests/priest_d.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-d);">
+          <img src="assets/priests/priest_b.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-b);">
+        </div>
+        <button class="btn btn-primary" id="btn-to-planning" ${this.planningRequested ? 'disabled' : ''}>
+          开始路线规划
+        </button>
       </div>
-      <button class="btn btn-primary" id="btn-to-planning" ${this.planningRequested ? 'disabled' : ''}>
-        开始路线规划
-      </button>
     `;
 
     const planningButton = document.getElementById('btn-to-planning');
