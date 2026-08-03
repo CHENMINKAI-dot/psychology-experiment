@@ -28,7 +28,7 @@
 - [x] Implement a deterministic seeded PRNG and truncated-normal sampler.
 - [x] Generate 20 trial assignments with exact 7/7/8/8 counts and balanced extra-count pairs.
 - [x] Generate 150 seeds per priest type, center and scale the pre-sampled values to the truncated-normal theoretical variance, keep all values in `[-180, 180]`, and assign them to fixed trial/node slots.
-- [x] Emit a browser-readable `FIXED_EXPERIMENT_SCHEDULE` global with `fixed-v1` metadata.
+- [x] Emit a browser-readable `FIXED_EXPERIMENT_SCHEDULE` global with `fixed-v2` metadata.
 - [x] Run the generator and the schedule contract test.
 
 ### Task 3: Integrate fixed materials at runtime

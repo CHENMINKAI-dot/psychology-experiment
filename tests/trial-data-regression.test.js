@@ -24,6 +24,6 @@ assert.ok(data.includes('planned_route_codes'), 'CSV must export planned route c
 assert.ok(data.includes('theta_lower'), 'CSV must export theta lower bound');
 assert.ok(data.includes('theta_upper'), 'CSV must export theta upper bound');
 assert.ok(data.includes('schedule_version'), 'CSV must export fixed schedule version');
-assert.ok(schedule.includes('\"version\": \"fixed-v1\"'), 'fixed schedule must declare its version');
+assert.ok(schedule.includes('\"version\": \"fixed-v2\"'), 'fixed schedule must declare its version');
 
 console.log('PASS: trial behavior data contracts are present');

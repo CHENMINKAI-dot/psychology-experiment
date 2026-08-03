@@ -10,7 +10,8 @@ const context = vm.createContext({ console });
 vm.runInContext(scheduleSource, context, { filename: 'fixed-experiment-schedule.js' });
 const schedule = vm.runInContext('FIXED_EXPERIMENT_SCHEDULE', context);
 
-assert.strictEqual(schedule.version, 'fixed-v1');
+assert.strictEqual(schedule.version, 'fixed-v2');
+assert.strictEqual(schedule.seedStratification, 'trial-balanced-v1');
 assert.strictEqual(schedule.trials.length, 20);
 
 const ids = Array.from({ length: 30 }, (_, index) => String(index + 1));
@@ -37,7 +38,18 @@ for (const [trialIndex, trial] of schedule.trials.entries()) {
 }
 
 assert.deepStrictEqual(totalCounts, { A: 150, B: 150, C: 150, D: 150 });
-for (const type of Object.keys(allSeeds)) assert.strictEqual(allSeeds[type].length, 150);
+for (const type of Object.keys(allSeeds)) {
+  assert.strictEqual(allSeeds[type].length, 150);
+  const trialMeans = schedule.trials.map(trial => {
+    const values = Object.keys(trial.seedPositions)
+      .filter(id => trial.priestAssignments[id] === type)
+      .map(id => Math.abs(trial.seedPositions[id]));
+    return values.reduce((sum, value) => sum + value, 0) / values.length;
+  });
+  const globalMean = trialMeans.reduce((sum, value) => sum + value, 0) / trialMeans.length;
+  const range = Math.max(...trialMeans) - Math.min(...trialMeans);
+  assert.ok(range / globalMean <= 0.45, `${type} per-trial absolute-seed means are not stratified enough`);
+}
 
 function sampleVariance(values) {
   const mean = values.reduce((sum, value) => sum + value, 0) / values.length;

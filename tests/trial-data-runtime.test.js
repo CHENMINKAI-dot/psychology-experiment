@@ -46,7 +46,7 @@ assert.deepStrictEqual(JSON.parse(JSON.stringify(trial.phase2.plannedRouteDetail
   nodeId: 15,
   positionCode: 'L1U2L3L4',
 });
-assert.strictEqual(trial.scheduleVersion, 'fixed-v1');
+assert.strictEqual(trial.scheduleVersion, 'fixed-v2');
 assert.strictEqual(trial.phase1.nodeTypesByPosition.L1, fixedTypeAtNode1);
 assert.strictEqual(trial.phase3.trials[0].positionCode, 'L1');
 assert.deepStrictEqual(JSON.parse(JSON.stringify(trial.phase3.trials[0].thetaRange)), { lower: -42, upper: 42 });

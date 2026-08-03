@@ -71,7 +71,7 @@ js/fixed-experiment-schedule.js
 
 ```js
 const FIXED_EXPERIMENT_SCHEDULE = {
-  version: 'fixed-v1',
+  version: 'fixed-v2',
   trials: [
     {
       priestAssignments: {
@@ -107,7 +107,7 @@ const FIXED_EXPERIMENT_SCHEDULE = {
 每轮数据增加固定材料版本字段，例如：
 
 ```js
-scheduleVersion: 'fixed-v1'
+scheduleVersion: 'fixed-v2'
 ```
 
 现有字段继续保留，包括：
