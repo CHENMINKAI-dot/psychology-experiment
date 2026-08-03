@@ -96,7 +96,6 @@ InfoCollectionPhase.enter();
 InfoCollectionPhase.handleNodeClick(7);
 assert.strictEqual(timeoutDelay, 3000);
 assert.strictEqual(vm.runInContext('GameState.movedNode', phaseContext), undefined);
-assert.ok(infoPanel.innerHTML.includes('3') || infoPanel.innerHTML.includes('2'));
 assert.strictEqual(typeof planningClick, 'function');
 planningClick();
 assert.strictEqual(vm.runInContext('GameState.phase', phaseContext), undefined);

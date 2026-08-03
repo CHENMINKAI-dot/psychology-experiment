@@ -91,43 +91,21 @@ const InfoCollectionPhase = {
     const infoPanel = document.getElementById('info-panel');
     if (!infoPanel) return;
 
-    const exploredCount = GameState.explorationCount;
-    const isPending = this.pendingNodeId !== null;
-    const remainingMs = isPending
-      ? Math.max(0, this.pendingStartedAt + INFO_REVEAL_DELAY_MS - Date.now())
-      : 0;
-    const remainingSeconds = Math.max(1, Math.ceil(remainingMs / 1000));
-    const statusText = isPending
-      ? (this.planningRequested
-        ? `当前节点将在 ${remainingSeconds} 秒后揭示，随后进入路线规划`
-        : `当前节点将在 ${remainingSeconds} 秒后揭示`)
-      : '可继续探索，也可以随时开始路线规划';
-    const planningText = this.planningRequested ? '已请求进入路线规划' : '开始路线规划';
-
     infoPanel.innerHTML = `
-      <div style="display:flex;align-items:center;gap:16px;min-width:0;">
-        <div style="font-family:var(--font-display);font-size:1.05rem;color:var(--gold-light);white-space:nowrap;">
-          已探索: <b style="font-size:1.3rem;">${exploredCount}</b> 次
-        </div>
-        <div style="font-size:0.86rem;color:var(--parchment);white-space:nowrap;">
-          ${statusText}
-        </div>
-        <div style="display:flex;gap:6px;">
-          <img src="assets/priests/priest_c.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-c);">
-          <img src="assets/priests/priest_a.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-a);">
-          <img src="assets/priests/priest_d.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-d);">
-          <img src="assets/priests/priest_b.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-b);">
-        </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <img src="assets/priests/priest_c.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-c);">
+        <img src="assets/priests/priest_a.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-a);">
+        <img src="assets/priests/priest_d.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-d);">
+        <img src="assets/priests/priest_b.webp" style="width:28px;height:28px;border-radius:50%;border:2px solid var(--priest-b);">
       </div>
       <button class="btn btn-primary" id="btn-to-planning" ${this.planningRequested ? 'disabled' : ''}>
-        ${planningText}
+        开始路线规划
       </button>
     `;
 
     const planningButton = document.getElementById('btn-to-planning');
     if (planningButton) planningButton.addEventListener('click', () => this._requestPlanning());
   },
-
   _clearPendingReveal() {
     if (this.revealTimer !== null) clearTimeout(this.revealTimer);
     if (this.revealCountdownTimer !== null) clearInterval(this.revealCountdownTimer);
