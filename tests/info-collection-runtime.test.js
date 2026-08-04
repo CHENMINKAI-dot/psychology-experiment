@@ -5,7 +5,7 @@ const assert = require('assert');
 
 const root = path.resolve(__dirname, '..');
 const read = relative => fs.readFileSync(path.join(root, relative), 'utf8');
-const scheduleSource = read('js/fixed-experiment-schedule.js');
+const scheduleSource = read('js/runtime-experiment-schedule.js');
 const stateSource = read('js/state.js');
 
 const context = vm.createContext({
@@ -18,9 +18,9 @@ const context = vm.createContext({
   ],
   now: () => 123456,
   saveToLocalStorage: () => {},
-  localStorage: { setItem() {}, removeItem() {} },
+  localStorage: { getItem() { return null; }, setItem() {}, removeItem() {} },
 });
-vm.runInContext(scheduleSource, context, { filename: 'fixed-experiment-schedule.js' });
+vm.runInContext(scheduleSource, context, { filename: 'runtime-experiment-schedule.js' });
 vm.runInContext(stateSource, context, { filename: 'state.js' });
 const GameState = vm.runInContext('GameState', context);
 

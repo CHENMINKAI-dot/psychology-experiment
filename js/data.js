@@ -16,7 +16,7 @@ const DataManager = {
       experimentName: '心理学实验 — 祭司祈福与巨龙挑战',
       subjectId: GameState.subjectId,
       exportTime: new Date().toISOString(),
-      scheduleVersion: FIXED_EXPERIMENT_SCHEDULE.version,
+      scheduleVersion: GameState.getScheduleVersion(),
       totalTrials: GameState.allTrialsData.length,
       totalGold: GameState.gold,
       trials: GameState.allTrialsData,
@@ -73,7 +73,7 @@ const DataManager = {
       const row = [
         GameState.subjectId,
         trial.trialNumber,
-        trial.scheduleVersion || FIXED_EXPERIMENT_SCHEDULE.version,
+        trial.scheduleVersion || GameState.getScheduleVersion(),
         ...priests.flatMap(p => [p.priestType, p.sigma, p.sliderTheta, p.trueSeedPosition, p.hit ? 1 : 0, p.gain]),
         trial.phase4.totalCombatPower,
         trial.phase4.dragonDamage,
@@ -107,6 +107,8 @@ const DataManager = {
     GameState.allTrialsData = [];
     GameState.currentTrial = 0;
     GameState.gold = 0;
+    GameState.experimentSchedule = null;
     localStorage.removeItem('psych-experiment-data');
+    localStorage.removeItem('psych-experiment-schedule');
   },
 };

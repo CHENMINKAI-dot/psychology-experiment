@@ -138,8 +138,8 @@
     document.getElementById('btn-restart').addEventListener('click', () => {
       if (confirm('确定要重新开始吗？所有数据将丢失。请先导出数据！')) {
         DataManager.clearData();
-        GameState.currentTrial = 0;
         GameState.gold = 0;
+        GameState.startNewExperiment();
         GameState.initTrial();
       }
     });
@@ -315,11 +315,6 @@
     });
 
     document.getElementById('btn-settings-save').addEventListener('click', () => {
-      ['A','B','C','D'].forEach(id => {
-        const val = parseInt(document.getElementById(`sigma-${id}`).value);
-        const priest = PRIEST_TYPES.find(p => p.id === id);
-        if (priest) priest.sigma = val;
-      });
       hideModal('settings-modal');
     });
 
@@ -443,9 +438,10 @@
 
       // Always start fresh — clear any previous session data
       localStorage.removeItem('psych-experiment-data');
+      localStorage.removeItem('psych-experiment-schedule');
       GameState.allTrialsData = [];
-      GameState.currentTrial = 0;
       GameState.gold = 0;
+      GameState.startNewExperiment();
       GameState.initTrial();
     }
   }

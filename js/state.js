@@ -127,14 +127,48 @@ const GameState = {
   phaseStartTime: 0,
   currentTrialData: null,
   allTrialsData: [],
+  experimentSchedule: null,
   onStateChange: null,
+
+  startNewExperiment() {
+    this.experimentSchedule = createRuntimeExperimentSchedule();
+    this.currentTrial = 0;
+    saveToLocalStorage();
+  },
+
+  ensureExperimentSchedule() {
+    if (this.experimentSchedule && this.experimentSchedule.trials) return this.experimentSchedule;
+    try {
+      const stored = localStorage.getItem('psych-experiment-schedule');
+      if (stored) {
+        this.experimentSchedule = JSON.parse(stored);
+        if (this.experimentSchedule && this.experimentSchedule.trials?.length === TOTAL_TRIALS) {
+          return this.experimentSchedule;
+        }
+      }
+    } catch (error) {
+      console.warn('[State] runtime schedule restore failed:', error);
+    }
+    this.experimentSchedule = createRuntimeExperimentSchedule();
+    try { localStorage.setItem('psych-experiment-schedule', JSON.stringify(this.experimentSchedule)); }
+    catch (error) { console.warn('[State] runtime schedule save failed:', error); }
+    return this.experimentSchedule;
+  },
+
+  getCurrentTrialSchedule() {
+    return getRuntimeExperimentTrial(this.ensureExperimentSchedule(), this.currentTrial);
+  },
+
+  getScheduleVersion() {
+    return this.ensureExperimentSchedule().version;
+  },
 
   initTrial() {
     this.currentTrialData = {
       subjectId: this.subjectId,
       trialNumber: this.currentTrial + 1,
       timestamp: new Date().toISOString(),
-      scheduleVersion: FIXED_EXPERIMENT_SCHEDULE.version,
+      scheduleVersion: this.getScheduleVersion(),
       priestLayout: {},
       phase1: {
         steps: [],
@@ -150,8 +184,9 @@ const GameState = {
     this.currentPosition = 0;
     this.combatPower = 0;
 
-    // Build nodes from the fixed layout and pre-generated experiment materials
-    this.nodes = buildFixedMap(this.currentTrial);
+    // Build nodes from the fixed layout and this experiment's runtime schedule
+    this.ensureExperimentSchedule();
+    this.nodes = buildExperimentMap(this.currentTrial);
     this.nodeMap = {};
     this.nodes.forEach(n => { this.nodeMap[n.id] = n; });
 
@@ -300,12 +335,11 @@ const GameState = {
 };
 
 /**
- * Build map from fixed layout + pre-generated priest assignments.
- * The schedule is created once offline and shared by every participant.
+ * Build map from fixed layout + the current experiment's runtime assignments.
  */
-function buildFixedMap(trialIndex) {
+function buildExperimentMap(trialIndex) {
   const nodes = [];
-  const trialSchedule = getFixedExperimentTrial(trialIndex);
+  const trialSchedule = getRuntimeExperimentTrial(GameState.ensureExperimentSchedule(), trialIndex);
 
   for (const [idStr, def] of Object.entries(FIXED_LAYOUT.nodes)) {
     const id = parseInt(idStr);
@@ -351,12 +385,19 @@ function buildFixedMap(trialIndex) {
 }
 
 function saveToLocalStorage() {
-  try { localStorage.setItem('psych-experiment-data', JSON.stringify(GameState.allTrialsData)); }
+  try {
+    localStorage.setItem('psych-experiment-data', JSON.stringify(GameState.allTrialsData));
+    if (GameState.experimentSchedule) {
+      localStorage.setItem('psych-experiment-schedule', JSON.stringify(GameState.experimentSchedule));
+    }
+  }
   catch (e) { console.warn('localStorage save failed:', e); }
 }
 
 function loadFromLocalStorage() {
   try {
+    const schedule = localStorage.getItem('psych-experiment-schedule');
+    if (schedule) GameState.experimentSchedule = JSON.parse(schedule);
     const data = localStorage.getItem('psych-experiment-data');
     if (data) {
       GameState.allTrialsData = JSON.parse(data);

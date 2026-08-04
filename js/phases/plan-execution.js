@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    plan-execution.js — Phase 3: 规划执行
    ============================================================ */
 
@@ -97,7 +97,7 @@ const PlanExecutionPhase = {
     const reactionTime = now() - this.taskStartTime;
 
     // Read the pre-generated seed position for this trial and map node.
-    const trialSchedule = getFixedExperimentTrial(GameState.currentTrial);
+    const trialSchedule = GameState.getCurrentTrialSchedule();
     const trueSeed = trialSchedule.seedPositions[String(nodeId)];
     if (!Number.isFinite(trueSeed)) {
       throw new Error(`Missing fixed seed position for trial ${GameState.currentTrial + 1}, node ${nodeId}.`);
@@ -151,7 +151,7 @@ const PlanExecutionPhase = {
     document.getElementById('ring-fb-portrait').src = node.portrait;
 
     // Hit/miss icon
-    document.getElementById('ring-fb-icon').textContent = hit ? '✨' : '💥';
+    document.getElementById('ring-fb-icon').textContent = hit ? '✓' : '✕';
 
     // Result text
     const fbText = document.getElementById('ring-fb-text');

@@ -2,6 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>勇者与巨龙 — 心理学实验</title>
   <link rel="stylesheet" href="css/style.css">
@@ -147,7 +148,7 @@
           <div class="tutorial-slide" data-slide="4">
             <h2 class="tutorial-slide-title">四位祭司</h2>
             <div class="tutorial-body">
-              <p>地图中共有四位不同的祭司。所有祭司的"祝福灵种"都会以 <strong>0° 为中心</strong>在圆环上随机出现，但<strong>不同祭司的出现位置随机性各不相同</strong>。你需要通过信息收集阶段探索地图，逐步了解每位祭司的分布规律。</p>
+              <p>地图中共有四位不同的祭司。对于每个节点，你可以把它理解为从四位祭司中随机选择一位；在节点尚未揭示时，四位祭司对你来说是等可能的，你不需要预估本轮各类祭司的总数量。所有祭司的"祝福灵种"都会以 <strong>0° 为中心</strong>在圆环上随机出现，但<strong>不同祭司的出现位置随机性各不相同</strong>。你需要通过信息收集阶段探索地图，逐步了解每位祭司的分布规律。</p>
               <div class="tutorial-priest-grid" id="intro-priest-grid"></div>
             </div>
           </div>
@@ -185,25 +186,25 @@
         <div class="settings-row" data-priest="A">
           <span class="priest-dot" style="background:var(--priest-a);"></span>
           <span class="settings-name">精准祭司</span>
-          <input type="range" class="settings-slider" id="sigma-A" min="10" max="150" value="50" step="5">
+          <input type="range" class="settings-slider" id="sigma-A" min="10" max="150" value="50" step="5" disabled>
           <span class="settings-value" id="sigma-val-A">50</span>
         </div>
         <div class="settings-row" data-priest="B">
           <span class="priest-dot" style="background:var(--priest-b);"></span>
           <span class="settings-name">均衡祭司</span>
-          <input type="range" class="settings-slider" id="sigma-B" min="10" max="150" value="60" step="5">
+          <input type="range" class="settings-slider" id="sigma-B" min="10" max="150" value="60" step="5" disabled>
           <span class="settings-value" id="sigma-val-B">60</span>
         </div>
         <div class="settings-row" data-priest="C">
           <span class="priest-dot" style="background:var(--priest-c);"></span>
           <span class="settings-name">混沌祭司</span>
-          <input type="range" class="settings-slider" id="sigma-C" min="10" max="150" value="70" step="5">
+          <input type="range" class="settings-slider" id="sigma-C" min="10" max="150" value="70" step="5" disabled>
           <span class="settings-value" id="sigma-val-C">70</span>
         </div>
         <div class="settings-row" data-priest="D">
           <span class="priest-dot" style="background:var(--priest-d);"></span>
           <span class="settings-name">狂野祭司</span>
-          <input type="range" class="settings-slider" id="sigma-D" min="10" max="150" value="80" step="5">
+          <input type="range" class="settings-slider" id="sigma-D" min="10" max="150" value="80" step="5" disabled>
           <span class="settings-value" id="sigma-val-D">80</span>
         </div>
         <div style="display:flex;gap:12px;margin-top:20px;justify-content:center;">
@@ -219,7 +220,7 @@
     <!-- ===== HUD (顶部状态栏) ===== -->
     <div id="hud">
       <div class="hud-group">
-        <span id="trial-indicator">第 1 / 30 轮</span>
+        <span id="trial-indicator">第 1 / 20 轮</span>
         <span id="phase-indicator">🔍 信息收集</span>
       </div>
       <div class="hud-group">
@@ -274,7 +275,7 @@
 
   <!-- ===== JavaScript (load order matters) ===== -->
   <script src="js/utils.js"></script>
-  <script src="js/fixed-experiment-schedule.js"></script>
+  <script src="js/runtime-experiment-schedule.js"></script>
   <script src="js/state.js"></script>
   <script src="js/render.js"></script>
   <script src="js/ring-task.js"></script>

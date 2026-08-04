@@ -11,13 +11,13 @@ const sha256 = relative => crypto
   .digest('hex');
 
 const protectedFiles = {
-  'js/state.js': 'e80cd78ebd3fa26b338f868c9c10f2196a44d3cddbc38c5cad48300eacfbc823',
-  'js/data.js': '9d05ba01676d038a76c40ba47a38922cba5764e549d8f161bc507c64ee798b23',
+  'js/state.js': '0cc5d25a6cbda92d8357915bb13b77358adab53fb3884da4a2e178aa2d8142f8',
+  'js/data.js': 'afcdf255afe5b79ebb15461d18cc8008e2f3d3cad900167b897e1385b8712f06',
   'js/render.js': '3e17555391ad52a82862fe674676ab818d92b1e282f38287babd6e95b8ff26c0',
   'js/ring-task.js': '62a5b11836a3cde64028f4fb9b68707ef98c15eac206690cd46d960946a7d61d',
   'js/phases/info-collection.js': 'bb58fa29a9af897611fea9110f1817cea793ad80aea1ad7c30358ba260debb9c',
   'js/phases/route-planning.js': '689d134d69ba04af2ccc4607679e65d8b6f512485405bf2fafc9f9341c5da8e3',
-  'js/phases/plan-execution.js': '26d10ea727bc6fb92476d1e409d52b5ef745b573b3c0a0df34e124e99ec58e03',
+  'js/phases/plan-execution.js': '14523ae71e1c4f77c06c289a54ee94597f9a1fef82441739346a3a002e974f04',
 };
 
 for (const [relative, expected] of Object.entries(protectedFiles)) {
@@ -27,6 +27,10 @@ for (const [relative, expected] of Object.entries(protectedFiles)) {
 const index = read('index.html');
 const css = read('css/style.css');
 const dragon = read('js/phases/dragon.js');
+const runtimeSchedule = read('js/runtime-experiment-schedule.js');
+const state = read('js/state.js');
+const execution = read('js/phases/plan-execution.js');
+const data = read('js/data.js');
 
 for (const id of ['btn-start', 'btn-intro', 'btn-settings', 'btn-subject-confirm']) {
   assert.ok(index.includes(`id="${id}"`), `landing interaction must remain: ${id}`);
@@ -53,6 +57,17 @@ assert.ok(
 for (const text of ['战力', '对巨龙伤害', '获得赏金', '累计金币']) {
   assert.ok(dragon.includes(text), `trial result information must remain: ${text}`);
 }
+
+assert.match(index, /runtime-experiment-schedule\.js/, 'runtime schedule must be loaded');
+assert.match(runtimeSchedule, /RUNTIME_TRUE_SIGMAS/, 'runtime schedule must keep fixed true sigmas');
+assert.match(state, /createRuntimeExperimentSchedule/, 'state must generate runtime schedules');
+assert.match(state, /psych-experiment-schedule/, 'runtime schedules must be persisted');
+assert.doesNotMatch(state, /getFixedExperimentTrial\(/, 'active state must not read fixed schedule trials');
+assert.match(execution, /GameState\.getCurrentTrialSchedule\(\)/, 'execution must read active runtime schedule');
+assert.doesNotMatch(execution, /getFixedExperimentTrial\(/, 'execution must not read fixed schedule trials');
+assert.match(data, /GameState\.getScheduleVersion\(\)/, 'exports must record active schedule version');
+assert.match(index, /每个节点.*随机选择一位/, 'participant instructions must describe per-node random choice');
+assert.doesNotMatch(index, /不放回/, 'participant instructions must hide without-replacement mechanics');
 
 assert.ok(
   dragon.includes("GameState.recordDragonResult(damage, goldEarned)"),
