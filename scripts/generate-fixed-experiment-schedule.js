@@ -1,17 +1,17 @@
-﻿const fs = require('fs');
+const fs = require('fs');
 const path = require('path');
 
 const TOTAL_TRIALS = 20;
 const NODE_IDS = Array.from({ length: 30 }, (_, index) => index + 1);
 const PRIESTS = [
-  { id: 'A', sigma: 50 },
-  { id: 'B', sigma: 60 },
-  { id: 'C', sigma: 70 },
-  { id: 'D', sigma: 80 },
+  { id: 'A', sigma: 10 },
+  { id: 'B', sigma: 30 },
+  { id: 'C', sigma: 50 },
+  { id: 'D', sigma: 70 },
 ];
 const SEED = 0x8f31a7c5;
 
-const OPTIMAL_THETA = { A: 64, B: 69, C: 73, D: 76 };
+const OPTIMAL_THETA = { A: 23, B: 49, C: 64, D: 73 };
 const ROUTES = [];
 const TREE = {
   0: [1, 2], 1: [3, 4], 2: [5, 6], 3: [7, 8], 4: [9, 10],
@@ -199,24 +199,21 @@ function buildStratifiedValuesByTrial(priest, assignments, rng, priestIndex) {
     trialIndex,
     slots: NODE_IDS.filter(nodeId => priestAssignments[String(nodeId)] === priest.id),
   }));
-  const remaining = slotsByTrial.map(item => item.slots.length);
-  const baseOrder = shuffle(slotsByTrial.map(item => item.trialIndex), rng);
-  const trialSequence = [];
-
-  // Distribute sorted magnitudes in round-robin passes. Every trial receives
-  // low, middle, and high magnitudes instead of consuming one contiguous
-  // segment of the type's 150-value queue.
-  for (let pass = 0; pass < 8; pass++) {
-    const offset = (pass * 7 + priestIndex * 3) % baseOrder.length;
-    const order = baseOrder.slice(offset).concat(baseOrder.slice(0, offset));
-    for (const trialIndex of order) {
-      if (remaining[trialIndex] > 0) {
-        trialSequence.push(trialIndex);
-        remaining[trialIndex]--;
-      }
+  // Interleave equal quantile ranks across trials. This gives every trial a
+  // comparable low/middle/high mixture even when it has 7 rather than 8 nodes.
+  const trialSlots = [];
+  for (const item of slotsByTrial) {
+    for (let slotIndex = 0; slotIndex < item.slots.length; slotIndex++) {
+      trialSlots.push({
+        trialIndex: item.trialIndex,
+        quantile: (slotIndex + 0.5) / item.slots.length,
+        tie: rng(),
+      });
     }
   }
-  if (trialSequence.length !== values.length || remaining.some(value => value !== 0)) {
+  trialSlots.sort((left, right) => left.quantile - right.quantile || left.tie - right.tie);
+  const trialSequence = trialSlots.map(item => item.trialIndex);
+  if (trialSequence.length !== values.length) {
     throw new Error(`Could not stratify ${priest.id} values across trials`);
   }
 

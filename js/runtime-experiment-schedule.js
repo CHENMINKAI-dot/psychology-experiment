@@ -1,6 +1,6 @@
 /* Runtime-generated experiment material. True sigmas stay fixed; maps and seeds do not. */
 const RUNTIME_EXPERIMENT_SCHEDULE_VERSION = 'runtime-v1';
-const RUNTIME_TRUE_SIGMAS = Object.freeze({ A: 50, B: 60, C: 70, D: 80 });
+const RUNTIME_TRUE_SIGMAS = Object.freeze({ A: 10, B: 30, C: 50, D: 70 });
 const RUNTIME_PRIEST_IDS = Object.freeze(['A', 'B', 'C', 'D']);
 const RUNTIME_NODE_IDS = Object.freeze(Array.from({ length: 30 }, (_, index) => index + 1));
 

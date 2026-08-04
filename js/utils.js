@@ -118,13 +118,13 @@ function sleep(ms) {
 // ---------- 常量 ----------
 
 const PRIEST_TYPES = [
-  { id: 'A', name: '精准祭司', sigma: 50, color: '#5ab0d9', colorHex: '#5ab0d9',
+  { id: 'A', name: '精准祭司', sigma: 10, color: '#5ab0d9', colorHex: '#5ab0d9',
     description: '祝福灵种最为聚集，分布范围小' },
-  { id: 'B', name: '均衡祭司', sigma: 60, color: '#6ac87a', colorHex: '#6ac87a',
+  { id: 'B', name: '均衡祭司', sigma: 30, color: '#6ac87a', colorHex: '#6ac87a',
     description: '祝福灵种较为集中，分布范围中等偏小' },
-  { id: 'C', name: '混沌祭司', sigma: 70, color: '#e8a040', colorHex: '#e8a040',
+  { id: 'C', name: '混沌祭司', sigma: 50, color: '#e8a040', colorHex: '#e8a040',
     description: '祝福灵种较为分散，分布范围中等偏大' },
-  { id: 'D', name: '狂野祭司', sigma: 80, color: '#e06060', colorHex: '#e06060',
+  { id: 'D', name: '狂野祭司', sigma: 70, color: '#e06060', colorHex: '#e06060',
     description: '祝福灵种最为分散，分布范围大' },
 ];
 

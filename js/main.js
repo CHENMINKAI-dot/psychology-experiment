@@ -305,7 +305,7 @@
     });
 
     // ── Settings modal ──
-    const defaultSigmas = { A: 50, B: 60, C: 70, D: 80 };
+    const defaultSigmas = { A: 10, B: 30, C: 50, D: 70 };
     ['A','B','C','D'].forEach(id => {
       const slider = document.getElementById(`sigma-${id}`);
       const display = document.getElementById(`sigma-val-${id}`);

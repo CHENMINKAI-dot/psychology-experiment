@@ -1,4 +1,4 @@
-﻿const fs = require('fs');
+const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
 const vm = require('vm');
@@ -71,7 +71,7 @@ function truncatedNormalVariance(sigma) {
   return sigma * sigma * (1 - (2 * a * phi) / probability);
 }
 
-const sigmas = { A: 50, B: 60, C: 70, D: 80 };
+const sigmas = { A: 10, B: 30, C: 50, D: 70 };
 const ratios = Object.entries(sigmas).map(([type, sigma]) => {
   const ratio = sampleVariance(allSeeds[type]) / truncatedNormalVariance(sigma);
   assert.ok(Math.abs(ratio - 1) <= 0.01, `${type} variance ratio should be within 1% of 1.00, got ${ratio}`);

@@ -11,10 +11,10 @@ const stateSource = read('js/state.js');
 const context = vm.createContext({
   console,
   PRIEST_TYPES: [
-    { id: 'A', sigma: 50 },
-    { id: 'B', sigma: 60 },
-    { id: 'C', sigma: 70 },
-    { id: 'D', sigma: 80 },
+    { id: 'A', sigma: 10 },
+    { id: 'B', sigma: 30 },
+    { id: 'C', sigma: 50 },
+    { id: 'D', sigma: 70 },
   ],
   now: () => 123456,
   saveToLocalStorage: () => {},
