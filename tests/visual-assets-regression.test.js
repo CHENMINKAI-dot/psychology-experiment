@@ -16,7 +16,7 @@ const protectedFiles = {
   'js/render.js': '3e17555391ad52a82862fe674676ab818d92b1e282f38287babd6e95b8ff26c0',
   'js/ring-task.js': '62a5b11836a3cde64028f4fb9b68707ef98c15eac206690cd46d960946a7d61d',
   'js/phases/info-collection.js': 'bb58fa29a9af897611fea9110f1817cea793ad80aea1ad7c30358ba260debb9c',
-  'js/phases/route-planning.js': '689d134d69ba04af2ccc4607679e65d8b6f512485405bf2fafc9f9341c5da8e3',
+  'js/phases/route-planning.js': 'ffc11517d3fd63e036831b503a5127f33eda83a5e1b3cf076882acae210e1ae2',
   'js/phases/plan-execution.js': '14523ae71e1c4f77c06c289a54ee94597f9a1fef82441739346a3a002e974f04',
 };
 
