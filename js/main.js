@@ -246,19 +246,18 @@
     }
 
     // Preload all images, update progress, then hide loading screen
-    let preloadChain = Promise.resolve();
-    imagesToPreload.forEach(function(src) {
-      preloadChain = preloadChain.then(function() {
-        return new Promise(function(resolve) {
-          var img = new Image();
-          img.onload = function() { updateProgress(); resolve(); };
-          img.onerror = function() { updateProgress(); resolve(); };
-          img.src = src;
-        });
-      });
-    });
-
-    const gpu=window.StormBattle?.preload(value=>{graphics=value;updateProgress(true)});
+    const preloadChain=Promise.all(imagesToPreload.map(src=>new Promise(resolve=>{
+      const img=new Image();
+      img.onload=img.onerror=()=>{updateProgress();resolve()};
+      img.src=src;
+    })));
+    const progress=value=>{graphics=value;updateProgress(true)};
+    const gpu=(async()=>{
+      if(!window.StormBattle || !window.loadDragonData) return;
+      if(await window.loadDragonData(v=>progress(.74*v))){
+        await window.StormBattle.preload(v=>progress(.74+.26*v));
+      }
+    })();
     Promise.all([preloadChain,gpu]).then(function() {
       graphics=1;updateProgress(true);
       // Small delay so user can see 100% before fade
