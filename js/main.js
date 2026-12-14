@@ -251,15 +251,26 @@
       img.onload=img.onerror=()=>{updateProgress();resolve()};
       img.src=src;
     })));
-    const progress=value=>{graphics=value;updateProgress(true)};
+    let starting=false,readyToPlay=false;
+    const progress=value=>{
+      graphics=value;
+      updateProgress(true);
+      const hint=document.getElementById('scene-progress');
+      if(hint)hint.textContent='正在准备战斗场景　'+Math.floor(value*100)+'%';
+    };
     const gpu=(async()=>{
       if(!window.StormBattle || !window.loadDragonData) return;
       if(await window.loadDragonData(v=>progress(.74*v))){
         await window.StormBattle.preload(v=>progress(.74+.26*v));
       }
     })();
-    Promise.all([preloadChain,gpu]).then(function() {
-      graphics=1;updateProgress(true);
+    const canEnter=Promise.all([preloadChain,gpu]).then(()=>{
+      readyToPlay=true;
+      const hint=document.getElementById('scene-progress');
+      if(hint)hint.hidden=true;
+    });
+    Promise.race([canEnter,new Promise(resolve=>setTimeout(resolve,3000))]).then(function() {
+      if(readyToPlay){graphics=1;updateProgress(true)}
       // Small delay so user can see 100% before fade
       setTimeout(function() {
         loadingOverlay.classList.add('is-hidden');
@@ -429,7 +440,20 @@
     });
 
     // ── Start experiment ──
-    function startExperiment() {
+    async function startExperiment() {
+      if(starting || !subjectInput.value.trim())return;
+      if(!readyToPlay){
+        starting=true;
+        subjectInput.disabled=true;
+        subjectConfirm.disabled=true;
+        subjectConfirm.textContent='正在准备';
+        await canEnter;
+        starting=false;
+        subjectInput.disabled=false;
+        subjectConfirm.disabled=false;
+        subjectConfirm.textContent='确认开始';
+        if(document.getElementById('subject-modal').style.display==='none')return;
+      }
       const subjectId = subjectInput.value.trim();
       if (!subjectId) return;
 

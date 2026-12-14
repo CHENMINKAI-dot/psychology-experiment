@@ -62,7 +62,7 @@ window.kayMotion={"jab":[[0.08634,0.08634,-0.0,0.39206,0.27984,-0.45213,-0.08831
       clearTimeout(timer);script.remove();script.onerror=script.onload=null;
       ok?resolve():reject(Error('战斗资源加载中断'));
     };
-    const timer=setTimeout(()=>stop(false),45000);
+    const timer=setTimeout(()=>stop(false),150000);
     script.async=true;
     script.src=new URL(id+'.js',base).href;
     script.onerror=()=>stop(false);
@@ -73,7 +73,7 @@ window.kayMotion={"jab":[[0.08634,0.08634,-0.0,0.39206,0.27984,-0.45213,-0.08831
    while(!closed&&next<ids.length){
      const id=ids[next++];
      for(let attempt=0;attempt<3;attempt++){
-       try {await fetchPart(id);break}
+       try {if(!parts.has(id))await fetchPart(id);break}
        catch(error){if(attempt===2||closed)throw error}
      }
      if(!closed) report(++count/ids.length);

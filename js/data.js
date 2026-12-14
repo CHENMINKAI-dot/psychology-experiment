@@ -28,7 +28,7 @@ const DataManager = {
 
     const a = document.createElement('a');
     a.href = url;
-    a.download = `preview-tempest18-experiment-data-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `dragon-v20-experiment-data-${new Date().toISOString().slice(0, 10)}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -93,7 +93,7 @@ const DataManager = {
 
     const a = document.createElement('a');
     a.href = url;
-    a.download = `preview-tempest18-experiment-summary-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `dragon-v20-experiment-summary-${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
