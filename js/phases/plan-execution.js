@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    plan-execution.js — Phase 3: 规划执行
    ============================================================ */
 
@@ -150,18 +150,15 @@ const PlanExecutionPhase = {
     // Priest portrait
     document.getElementById('ring-fb-portrait').src = node.portrait;
 
-    // Hit/miss icon
-    document.getElementById('ring-fb-icon').textContent = hit ? '✓' : '✕';
-
     // Result text
     const fbText = document.getElementById('ring-fb-text');
-    fbText.textContent = hit ? '祈福成功！' : '祈福失败...';
-    fbText.style.color = hit ? '#8ae89a' : '#f08080';
+    fbText.textContent = hit ? '祈福成功' : '祈福失败';
+    fbText.style.color = hit ? '#ffe3a4' : '#f0ac91';
 
     // Gain
     const fbGain = document.getElementById('ring-fb-gain');
     if (hit) {
-      fbGain.textContent = `+${(gain * 100).toFixed(0)}`;
+      fbGain.textContent = `战力 +${(gain * 100).toFixed(0)}`;
       fbGain.style.color = 'var(--gold-light)';
     } else {
       fbGain.textContent = '未命中';

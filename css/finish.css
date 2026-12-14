@@ -1,0 +1,47 @@
+/* Warm metal trim, smoked lacquer panels and a shared type scale. */
+.warm #hud,.warm #loading-overlay,.warm .landing-modal,.warm #experiment-end,.warm #ring-feedback-area {font-family:var(--serif);color:#e9d6b5}
+.warm #hud{border-bottom:1px solid #956936;background:linear-gradient(105deg,#21171a,#0c0b11 47%,#201517);box-shadow:0 5px 16px #06030966}
+.warm #hud .hud-group{align-items:center;gap:clamp(12px,2vw,32px)}
+.warm #trial-indicator,.warm #phase-indicator,.warm #hud .hud-stat{font:700 clamp(14px,1.4vw,19px)/1.36 var(--serif);letter-spacing:.06em;color:#e6ceab}
+.warm #phase-indicator,.warm #hud .hud-stat+.hud-stat{border-left:1px solid #815733;padding-left:clamp(12px,2vw,30px);background:none;border-radius:0}
+.warm #hud .hud-stat{display:flex;align-items:center;gap:12px}
+.warm .stat-caption{font-size:.83em;color:#d9b885}
+.warm #hud .value{font:750 1.26em/1 var(--digit,Georgia);font-variant-numeric:tabular-nums;color:#ffdd92}
+.warm .landing-modal,.warm .tutorial-modal,.warm #info-panel,.warm .gameSummary{
+ background:linear-gradient(134deg,#261a1bfa,#120f14fc 53%,#1c1415fd);
+ border:1px solid #ac834e;border-radius:2px;box-shadow:inset 0 0 0 4px #130c0e,inset 0 0 0 5px #88603478,0 20px 65px #000a}
+.warm #landing-page .modal-close{font:600 14px var(--serif);color:#dcbf8e;top:13px;right:14px;width:auto;height:auto;padding:6px 10px;line-height:1.4;background:none;box-shadow:none;border:none;border-radius:0}
+.warm .modal-close:hover{color:#ffefbd!important}
+.warm .tutorial-modal{width:min(690px,94vw);max-width:none;padding:30px 38px 25px}
+.warm .tutorial-body,.warm .landing-modal p{font:400 15px/1.72 var(--sans);color:#e1d3bc}
+.warm .landing-modal h2,.warm .tutorial-slide-title{font:800 25px/1.45 var(--serif);letter-spacing:.11em;color:#ffe1a0;text-shadow:0 2px 4px #09070b}
+.warm .tutorial-dots{gap:5px;margin:0 0 14px}
+.warm .tutorial-dot{width:21px;height:3px;border:0;border-radius:0;background:#614328}
+.warm .tutorial-dot.is-active{background:#f9d796;box-shadow:0 0 9px #d4995444;transform:none}
+.warm .tutorial-phases{gap:0}
+.warm .tutorial-phase{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:10px 2px;background:none;align-items:start;border:none;border-top:1px solid #9e713c55;border-radius:0}
+.warm .step-number{font:italic 600 24px/1.45 Georgia;color:#cd9c5c;text-align:center}
+.warm .tutorial-phase strong{font:800 17px/1.6 var(--serif);color:#f5d18c}
+.warm .tutorial-phase p,.warm .tutorial-rule p{margin:0;font-size:14px;color:#dfd2c0}
+.warm .tutorial-rule.hit,.warm .tutorial-rule.miss,.warm .tutorial-highlight,.warm .tutorial-tips{background:#a06e3214;border:1px solid #80572e80;border-left:2px solid #c39859;border-radius:0;padding:11px 15px}
+.warm .tutorial-rule.miss{background:#893c2c1c;border-color:#824831}
+.warm .tutorial-tips ul{list-style:decimal;padding-left:22px}
+.warm .tutorial-tips li::marker{color:#dca359}
+.warm .tutorial-nav{border-top:1px solid #80542d88;margin-top:15px;padding-top:18px}
+.warm .tutorial-page-info{color:#dbc098;font:600 16px Georgia}
+.warm #ring-feedback-area .ring-fb-text{font:800 22px var(--serif);letter-spacing:.08em}
+.warm #ring-feedback-area .ring-fb-gain{font:800 24px var(--serif)}
+.warm #experiment-end{background:radial-gradient(ellipse at top,#38232088,transparent 70%),#100e14;gap:10px}
+.warm #experiment-end .end-title,.warm .loading-title{font:900 clamp(28px,3.4vw,48px) var(--serif);color:#ffe2a3;letter-spacing:.11em}
+.warm #experiment-end .end-subtitle,.warm .loading-subtitle{color:#d8bd92;letter-spacing:.1em}
+.warm #experiment-end strong{font:700 36px Georgia;color:#ffdb92}
+.warm #loading-overlay{background:radial-gradient(ellipse at 50% 48%,#2e1d19,#0b090f 65%)}
+.warm #loading-bar-fill{background:linear-gradient(90deg,#734420,#d59a52,#ffdd95)}
+@media(max-width:700px){.warm .tutorial-modal{padding:32px 19px 20px}.warm #hud .hud-stat{gap:4px}.warm #hud .hud-group{gap:7px}.warm .tutorial-phase{grid-template-columns:29px auto}.warm #hud{padding-inline:9px}.warm #phase-indicator,.warm #hud .hud-stat+.hud-stat{padding-left:6px}}
+
+.warm #hud .hud-stat,.warm #hud #phase-indicator{background:transparent;border:0;border-radius:0;box-shadow:none}
+.warm #hud .hud-stat+.hud-stat,.warm #hud #phase-indicator{border-left:1px solid #79532f}
+.warm #hud .hud-stat .value{min-width:2ch}
+.warm .tutorial-priest-card{border:1px solid #875f39;border-radius:0;background:#110d12}
+.warm .tutorial-nav button.btn{padding-inline:28px}
+.warm #experiment-end .end-title{margin:0}

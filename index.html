@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="warm">
 <head>
   <meta charset="UTF-8">
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>勇者与巨龙 — 心理学实验</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20">
 
   <!-- 预加载关键图片，浏览器会在解析 CSS 之前就开始下载 -->
   <link rel="preload" as="image" href="assets/像素风勇者斗巨龙_游戏封面_金红勇者.webp" fetchpriority="high">
@@ -13,15 +13,54 @@
   <link rel="preload" as="image" href="assets/dragon-boss-front-hd.webp">
   <link rel="preload" as="image" href="assets/reward-hall-hd.webp">
   <link rel="preload" as="image" href="assets/landing-menu-frame-hd-1.webp">
-</head>
-<body>
+<link rel="stylesheet" href="css/preview.css?v=20">
+<link rel="stylesheet" href="css/battle.css?v=20"><link rel="stylesheet" href="css/finish.css?v=20"></head>
+<body><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<linearGradient id="silver" x2=".23" y2="1"><stop stop-color="#fff4d0"/><stop offset=".45" stop-color="#ffe8a8"/><stop offset=".6" stop-color="#b77730"/><stop offset="1" stop-color="#f0ce75"/></linearGradient>
+<linearGradient id="gem" x1="0" x2=".85" y2="1"><stop stop-color="#fff4c9"/><stop offset=".4" stop-color="#ffc34f"/><stop offset=".7" stop-color="#b34e15"/><stop offset="1" stop-color="#f0d878"/></linearGradient>
+<linearGradient id="enamel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--edge)"/><stop offset=".42" stop-color="var(--face)"/><stop offset=".92" stop-color="var(--low)"/><stop offset="1" stop-color="var(--edge)"/></linearGradient>
+<linearGradient id="alloy" x1="0" x2=".97" y1="0" y2=".26"><stop stop-color="#98622c"/><stop offset=".1" stop-color="#ffe097"/><stop offset=".18" stop-color="#bd9045"/><stop offset=".38" stop-color="#ffe9aa"/><stop offset=".62" stop-color="#c49751"/><stop offset=".87" stop-color="#ffdf8d"/><stop offset="1" stop-color="#bb8334"/></linearGradient>
+<linearGradient id="hairline" x2="0" y2="1"><stop stop-color="#cea158" stop-opacity="0"/><stop offset=".5" stop-color="#cea158"/><stop offset="1" stop-color="#cea158" stop-opacity="0"/></linearGradient><radialGradient id="well" cx="50%" cy="40%" r="65%"><stop stop-color="#ac5d24"/><stop offset=".38" stop-color="#552b19"/><stop offset=".7" stop-color="#180e16"/><stop offset="1" stop-color="#492417"/></radialGradient>
+<radialGradient id="aura"><stop stop-color="#ffecb6"/><stop offset=".14" stop-color="#ff9736"/><stop offset="1" stop-color="#d45d13" stop-opacity="0"/></radialGradient>
+<symbol id="wyvern" viewBox="-50 -50 100 100"><g fill="url(#silver)"><path id="horn" d="M-8 39L-24 22 -22 12 -42 -7 -22 1 Q-38 -9 -39 -38 Q-30 -12 -16 -12 L-22 -29 -5 -14 -10 0 -5 14 -17 8 -8 19Z"/><use href="#horn" transform="scale(-1 1)"/><path d="M0-36L6-18 0 7 -6-18ZM-5 24L0 15 5 24 0 40Z"/></g><path d="M-29 0L-10 7 -12 11ZM29 0L10 7 12 11Z" fill="#f06c40"/></symbol>
+<symbol id="blade" viewBox="0 0 100 100"><g transform="rotate(38 50 50)"><path fill="#fff4cc" d="M50 -4L58 15 54 63 50 67 46 63 42 15Z"/><path fill="url(#gem)" d="M50 2L56 16 53 59 50 63Z"/><path fill="#fff4d0" d="M22 50L49 64 78 50 68 65 56 69 53 74 53 88 57 93 50 101 43 93 47 88 47 74 43 69 32 65Z"/><path fill="#7e180f" d="M50 61L55 67 50 73 45 67Z"/><path fill="#ffac5a" d="M50 64L52 67 50 70 48 67Z"/></g><path fill="url(#silver)" d="M2 76Q-6 38 69 17 Q7 40 9 63L29 58ZM15 42L18 23 24 28 38 10 34 24 50 19Z"/></symbol>
+<symbol id="warmRing" viewBox="-90 -90 180 180">
+<circle r="89" fill="url(#aura)"/><circle r="74" fill="#1d0a0e" fill-opacity=".9" stroke="#ffcd7b" stroke-width=".7"/>
+<circle r="70" stroke="#e29054" stroke-width="4" stroke-dasharray="1 5.1" fill="none"/>
+<circle r="65" fill="url(#well)" stroke="url(#gem)" stroke-width="4"/>
+<circle r="62" stroke="#ffe2a6" stroke-width="1" fill="none"/>
+<circle r="57" fill="none" stroke="#ff9959" stroke-width=".9" stroke-dasharray="31 4 2 4 44 4"/>
+<path d="M-74-17A76 76 0 0 1 74-17 M-67-31A74 74 0 0 1 42-62" fill="none" stroke="url(#silver)" stroke-width="2"/>
+<path id="tip" d="M0-89L6-76 28-71 6-72 0-64 -6-72 -28-71 -6-76Z" fill="url(#silver)"/>
+<use href="#tip" transform="rotate(90)"/><use href="#tip" transform="rotate(-90)"/>
+<path d="M0-82L3-76 0-70 -3-76Z" fill="#bb3019"/>
+<path fill="#ffbf71" opacity=".17" d="M-58 4 A58 58 0 0 1 43-39 Q-31-19-58 4Z"/>
+</symbol>
+<symbol id="ring" viewBox="-90 -90 180 180">
+<circle r="89" fill="url(#aura)"/><circle r="74" fill="#1d0a0e" fill-opacity=".9" stroke="#ffcd7b" stroke-width=".7"/>
+<circle r="70" stroke="#e29054" stroke-width="4" stroke-dasharray="1 5.1" fill="none"/>
+<circle r="65" fill="url(#redCore)" stroke="url(#redEdge)" stroke-width="4"/>
+<circle r="62" stroke="#ffe2a6" stroke-width="1" fill="none"/>
+<circle r="57" fill="none" stroke="#e05a3a" stroke-width=".9" stroke-dasharray="31 4 2 4 44 4"/>
+<path d="M-74-17A76 76 0 0 1 74-17 M-67-31A74 74 0 0 1 42-62" fill="none" stroke="url(#silver)" stroke-width="2"/>
+<path id="peak" d="M0-89L6-76 28-71 6-72 0-64 -6-72 -28-71 -6-76Z" fill="url(#silver)"/>
+<use href="#peak" transform="rotate(90)"/><use href="#peak" transform="rotate(-90)"/>
+<path d="M0-82L3-76 0-70 -3-76Z" fill="#bb3019"/>
+<path fill="#ffbf71" opacity=".17" d="M-58 4 A58 58 0 0 1 43-39 Q-31-19-58 4Z"/>
+</symbol>
+<symbol id="turn" viewBox="0 0 100 100"><path fill="currentColor" d="M14 44L44 12V35H86V74H49V63H73V48H44V74Z"/></symbol>
+<symbol id="playicon" viewBox="0 0 48 48"><path fill="currentColor" d="M9 5L35 24 9 43Z M31 10L45 24 31 38 35 31 41 24 35 17Z"/></symbol>
+<symbol id="book" viewBox="0 0 48 48"><path stroke="currentColor" stroke-width="3" fill="none" d="M4 8L24 13 44 8V36L24 41 4 36Z M24 13V41M9 16L19 19 M9 23L19 26 M29 19L39 16 M29 26L39 23"/></symbol>
+<symbol id="tune" viewBox="0 0 48 48"><path stroke="currentColor" stroke-width="3" d="M4 13H44 M4 24H44 M4 35H44"/><g fill="currentColor"><circle cx="15" cy="13" r="5"/><circle cx="32" cy="24" r="5"/><circle cx="19" cy="35" r="5"/></g></symbol>
+<symbol id="ok" viewBox="0 0 48 48"><path fill="currentColor" d="M3 24L19 33 46 6 20 42Z"/></symbol>
+<radialGradient id="redCore" cx="50%" cy="40%" r="65%"><stop stop-color="#ff8a39"/><stop offset=".4" stop-color="#962a1b"/><stop offset=".7" stop-color="#2b0c12"/><stop offset="1" stop-color="#731b14"/></radialGradient><linearGradient id="redEdge" x1="0" x2=".85" y2="1"><stop stop-color="#ffde91"/><stop offset=".35" stop-color="#f08a58"/><stop offset=".68" stop-color="#bf3120"/><stop offset="1" stop-color="#ffa85d"/></linearGradient></defs></svg>
   <!-- ===== Landing Page (Game Start Screen) ===== -->
   <div id="landing-page">
     <!-- Loading overlay: preload all images before entering -->
     <div id="loading-overlay">
       <div class="loading-content">
         <p class="loading-title">勇者与巨龙</p>
-        <p class="loading-subtitle">实验素材加载中...</p>
+        <p class="loading-subtitle">正在加载场景</p>
         <div class="loading-bar-track">
           <div class="loading-bar-fill" id="loading-bar-fill"></div>
         </div>
@@ -29,32 +68,27 @@
       </div>
     </div>
 
-    <!-- Floating ember particles -->
-    <div class="ember-container" aria-hidden="true">
-      <span class="ember e1"></span><span class="ember e2"></span><span class="ember e3"></span>
-      <span class="ember e4"></span><span class="ember e5"></span><span class="ember e6"></span>
-      <span class="ember e7"></span><span class="ember e8"></span><span class="ember e9"></span>
-      <span class="ember e10"></span><span class="ember e11"></span><span class="ember e12"></span>
-    </div>
-
-    <div class="landing-menu">
-      <div class="landing-title-area">
-        <img class="landing-title-img" src="assets/勇者与巨龙_游戏标题.webp?v=2" alt="勇者与巨龙">
-        <div class="landing-divider"></div>
-        <p class="landing-subtitle">心理学实验</p>
-      </div>
-
-      <div class="landing-buttons">
-        <button class="btn-landing" id="btn-start">开始实验</button>
-        <button class="btn-landing" id="btn-intro">实验介绍</button>
-        <button class="btn-landing" id="btn-settings">设置</button>
-      </div>
-    </div>
+    <div class="menu"><div class="menuGrid"><div class="mark"><svg class="" aria-hidden="true"><use href="#wyvern"/></svg><strong>勇者与巨龙</strong></div><button id="btn-start" class="cmd " ><svg class="rim" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
+<path d="M18 2H324L332 8H357L342 62H36L28 56H3Z" fill="url(#enamel)" stroke="url(#alloy)" stroke-width="3.3" stroke-linejoin="round"/>
+<path d="M21 6H322L330 12H352L339 58H38L30 52H8Z" fill="none" stroke="#eac677" stroke-opacity=".46" stroke-width=".85"/>
+<path d="M3 56L18 2H49L22 5L18 9ZM357 8L342 62H311L338 59L342 55Z" fill="url(#silver)"/>
+<path d="M66 15L59 49M301 15L294 49" stroke="url(#hairline)" stroke-width="1.1"/>
+</svg><svg class="" aria-hidden="true"><use href="#playicon"/></svg><span>开始实验</span><i></i></button><button id="btn-intro" class="cmd alt" ><svg class="rim" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
+<path d="M18 2H324L332 8H357L342 62H36L28 56H3Z" fill="url(#enamel)" stroke="url(#alloy)" stroke-width="3.3" stroke-linejoin="round"/>
+<path d="M21 6H322L330 12H352L339 58H38L30 52H8Z" fill="none" stroke="#eac677" stroke-opacity=".46" stroke-width=".85"/>
+<path d="M3 56L18 2H49L22 5L18 9ZM357 8L342 62H311L338 59L342 55Z" fill="url(#silver)"/>
+<path d="M66 15L59 49M301 15L294 49" stroke="url(#hairline)" stroke-width="1.1"/>
+</svg><svg class="" aria-hidden="true"><use href="#book"/></svg><span>实验介绍</span><i></i></button><button id="btn-settings" class="cmd alt" ><svg class="rim" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
+<path d="M18 2H324L332 8H357L342 62H36L28 56H3Z" fill="url(#enamel)" stroke="url(#alloy)" stroke-width="3.3" stroke-linejoin="round"/>
+<path d="M21 6H322L330 12H352L339 58H38L30 52H8Z" fill="none" stroke="#eac677" stroke-opacity=".46" stroke-width=".85"/>
+<path d="M3 56L18 2H49L22 5L18 9ZM357 8L342 62H311L338 59L342 55Z" fill="url(#silver)"/>
+<path d="M66 15L59 49M301 15L294 49" stroke="url(#hairline)" stroke-width="1.1"/>
+</svg><svg class="" aria-hidden="true"><use href="#tune"/></svg><span>设置</span><i></i></button></div></div>
 
     <!-- Subject ID Modal -->
     <div id="subject-modal" class="landing-modal-overlay" style="display:none;">
       <div class="landing-modal">
-        <button class="modal-close" id="btn-subject-close">&times;</button>
+        <button class="modal-close" id="btn-subject-close">关闭</button>
         <h2>输入被试编号</h2>
         <input type="text" id="subject-id-input" class="landing-input"
                placeholder="例如: S001" maxlength="20" autocomplete="off">
@@ -67,7 +101,7 @@
     <!-- Intro Modal (实验介绍 — 多页滑动教程) -->
     <div id="intro-modal" class="landing-modal-overlay" style="display:none;">
       <div class="landing-modal tutorial-modal">
-        <button class="modal-close" id="btn-intro-close">&times;</button>
+        <button class="modal-close" id="btn-intro-close">关闭</button>
 
         <div class="tutorial-dots" id="intro-dots">
           <span class="tutorial-dot is-active"></span>
@@ -82,7 +116,7 @@
             <h2 class="tutorial-slide-title">欢迎，勇者！</h2>
             <img class="tutorial-hero-img" src="assets/勇者与巨龙_游戏标题.webp?v=2" alt="勇者与巨龙">
             <div class="tutorial-body">
-              <p>在"勇者与巨龙"的奇幻世界中，你将扮演一位勇敢的冒险者，穿越黑暗森林，拜访祭司获取祝福力量，最终挑战盘踞在城堡中的恶龙。</p>
+              <p>在《勇者与巨龙》的奇幻世界中，你将扮演一位勇敢的冒险者，穿越黑暗森林，拜访祭司获取祝福力量，最终挑战盘踞在城堡中的恶龙。</p>
               <div class="tutorial-highlight">
                 <p><strong>重要提示：</strong>你的<b>被试费</b>与实验中的<b>累计金币</b>直接挂钩，金币越多，被试费越高！请认真完成每一轮试炼。</p>
               </div>
@@ -95,19 +129,19 @@
               <p>实验共包含 <strong>20 轮</strong>试炼，每轮分为四个阶段：</p>
               <div class="tutorial-phases">
                 <div class="tutorial-phase">
-                  <span class="tutorial-phase-icon">🔍</span>
+                  <span class="step-number">01</span>
                   <div><strong>信息收集</strong><p>在地图上移动探索，每次点击节点后等待 3 秒揭示隐藏的祭司类型；你可以随时开始路线规划</p></div>
                 </div>
                 <div class="tutorial-phase">
-                  <span class="tutorial-phase-icon">🗺️</span>
+                  <span class="step-number">02</span>
                   <div><strong>路线规划</strong><p>选择一条从起点到第4层的路径，依次拜访4位祭司。即使节点尚未揭开也可以选择，选择后将在祈福试炼中得知该节点的祭司身份</p></div>
                 </div>
                 <div class="tutorial-phase">
-                  <span class="tutorial-phase-icon">🙏</span>
+                  <span class="step-number">03</span>
                   <div><strong>祈福试炼</strong><p>对每位祭司完成圆环估计任务，获取战力加成</p></div>
                 </div>
                 <div class="tutorial-phase">
-                  <span class="tutorial-phase-icon">🐉</span>
+                  <span class="step-number">04</span>
                   <div><strong>巨龙挑战</strong><p>用积累的战力挑战巨龙。战力越高，对巨龙造成的伤害越高，获得的金币奖励也越多</p></div>
                 </div>
               </div>
@@ -117,7 +151,7 @@
           <div class="tutorial-slide" data-slide="3">
             <h2 class="tutorial-slide-title">祈福试炼详解</h2>
             <div class="tutorial-body">
-              <p>拜访祭司后，祭司会召唤出一枚<strong>"祝福灵种"</strong>，灵种将随机出现在圆环上的某个位置。<strong>灵种的位置对玩家不可见</strong>，你需要<strong>拖动圆环上的手柄</strong>划定一个估计区间来预测灵种的位置，提交后才会揭晓灵种究竟落在何处：</p>
+              <p>拜访祭司后，祭司会召唤出一枚<strong>“祝福灵种”</strong>，灵种将随机出现在圆环上的某个位置。<strong>灵种的位置对玩家不可见</strong>，你需要<strong>拖动圆环上的手柄</strong>划定一个估计区间来预测灵种的位置，提交后才会揭晓灵种究竟落在何处：</p>
               <div class="tutorial-ring-demo">
                 <div class="tutorial-ring-visual">
                   <svg viewBox="-100 -100 200 200" width="160" height="160">
@@ -132,12 +166,12 @@
                 </div>
                 <div class="tutorial-ring-rules">
                   <div class="tutorial-rule hit">
-                    <span class="tutorial-rule-icon">✅</span>
-                    <p>灵种落在区间内 → 获得战力，区间越窄战力越高</p>
+                    
+                    <p>灵种落在区间内，获得战力，区间越窄战力越高</p>
                   </div>
                   <div class="tutorial-rule miss">
-                    <span class="tutorial-rule-icon">❌</span>
-                    <p>灵种落在区间外 → 无法获得战力</p>
+                    
+                    <p>灵种落在区间外，无法获得战力</p>
                   </div>
                 </div>
               </div>
@@ -148,7 +182,7 @@
           <div class="tutorial-slide" data-slide="4">
             <h2 class="tutorial-slide-title">四位祭司</h2>
             <div class="tutorial-body">
-              <p>地图中共有四位不同的祭司。对于每个节点，你可以把它理解为从四位祭司中随机选择一位；在节点尚未揭示时，四位祭司对你来说是等可能的，你不需要预估本轮各类祭司的总数量。所有祭司的"祝福灵种"都会以 <strong>0° 为中心</strong>在圆环上随机出现，但<strong>不同祭司的出现位置随机性各不相同</strong>。你需要通过信息收集阶段探索地图，逐步了解每位祭司的分布规律。</p>
+              <p>地图中共有四位不同的祭司。对于每个节点，你可以把它理解为从四位祭司中随机选择一位；在节点尚未揭示时，四位祭司对你来说是等可能的，你不需要预估本轮各类祭司的总数量。所有祭司的“祝福灵种”都会以 <strong>0° 为中心</strong>在圆环上随机出现，但<strong>不同祭司的出现位置随机性各不相同</strong>。你需要通过信息收集阶段探索地图，逐步了解每位祭司的分布规律。</p>
               <div class="tutorial-priest-grid" id="intro-priest-grid"></div>
             </div>
           </div>
@@ -180,7 +214,7 @@
     <!-- Settings Modal -->
     <div id="settings-modal" class="landing-modal-overlay" style="display:none;">
       <div class="landing-modal">
-        <button class="modal-close" id="btn-settings-close">&times;</button>
+        <button class="modal-close" id="btn-settings-close">关闭</button>
         <h2>祭司参数设置</h2>
         <p style="font-size:0.8rem;color:var(--text-dim);margin-bottom:16px;">调整四位祭司的 σ (sigma) 值，影响祈福试炼中目标位置的离散程度。</p>
         <div class="settings-row" data-priest="A">
@@ -221,15 +255,15 @@
     <div id="hud">
       <div class="hud-group">
         <span id="trial-indicator">第 1 / 20 轮</span>
-        <span id="phase-indicator">🔍 信息收集</span>
+        <span id="phase-indicator">信息收集</span>
       </div>
       <div class="hud-group">
         <div class="hud-stat">
-          <span class="icon">💰</span>
+          <span class="stat-caption">金币</span>
           <span class="value" id="gold-display">0</span>
         </div>
         <div class="hud-stat">
-          <span class="icon">⚔️</span>
+          <span class="stat-caption">战力</span>
           <span class="value" id="power-display">0.000</span>
         </div>
       </div>
@@ -260,7 +294,7 @@
         </div>
         <div class="ring-feedback" id="ring-feedback-area" style="display:none;">
           <img id="ring-fb-portrait" class="ring-fb-portrait" src="" alt="祭司">
-          <div id="ring-fb-icon" class="ring-fb-icon"></div>
+          
           <div id="ring-fb-text" class="ring-fb-text"></div>
           <div id="ring-fb-gain" class="ring-fb-gain"></div>
           <button class="btn btn-success" id="btn-ring-continue">继续</button>
@@ -274,16 +308,16 @@
   </div>
 
   <!-- ===== JavaScript (load order matters) ===== -->
-  <script src="js/utils.js"></script>
-  <script src="js/runtime-experiment-schedule.js"></script>
-  <script src="js/state.js"></script>
-  <script src="js/render.js"></script>
-  <script src="js/ring-task.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/phases/info-collection.js"></script>
-  <script src="js/phases/route-planning.js"></script>
-  <script src="js/phases/plan-execution.js"></script>
-  <script src="js/phases/dragon.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/utils.js?v=20"></script>
+  <script src="js/runtime-experiment-schedule.js?v=20"></script>
+  <script src="js/state.js?v=20"></script>
+  <script src="js/render.js?v=20"></script>
+  <script src="js/ring-task.js?v=20"></script>
+  <script src="js/data.js?v=20"></script>
+  <script src="js/phases/info-collection.js?v=20"></script>
+  <script src="js/phases/route-planning.js?v=20"></script>
+  <script src="js/phases/plan-execution.js?v=20"></script>
+  <script src="js/vendor/three.min.js?v=20"></script><script src="js/battle/ash.js?v=20"></script><script src="js/battle/storm.js?v=20"></script><script src="js/phases/dragon.js?v=20"></script>
+  <script src="js/main.js?v=20"></script>
 </body>
 </html>

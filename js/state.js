@@ -139,7 +139,7 @@ const GameState = {
   ensureExperimentSchedule() {
     if (this.experimentSchedule && this.experimentSchedule.trials) return this.experimentSchedule;
     try {
-      const stored = localStorage.getItem('psych-experiment-schedule');
+      const stored = localStorage.getItem('psych-experiment-v20-schedule');
       if (stored) {
         this.experimentSchedule = JSON.parse(stored);
         if (this.experimentSchedule && this.experimentSchedule.trials?.length === TOTAL_TRIALS) {
@@ -150,7 +150,7 @@ const GameState = {
       console.warn('[State] runtime schedule restore failed:', error);
     }
     this.experimentSchedule = createRuntimeExperimentSchedule();
-    try { localStorage.setItem('psych-experiment-schedule', JSON.stringify(this.experimentSchedule)); }
+    try { localStorage.setItem('psych-experiment-v20-schedule', JSON.stringify(this.experimentSchedule)); }
     catch (error) { console.warn('[State] runtime schedule save failed:', error); }
     return this.experimentSchedule;
   },
@@ -386,9 +386,9 @@ function buildExperimentMap(trialIndex) {
 
 function saveToLocalStorage() {
   try {
-    localStorage.setItem('psych-experiment-data', JSON.stringify(GameState.allTrialsData));
+    localStorage.setItem('psych-experiment-v20-data', JSON.stringify(GameState.allTrialsData));
     if (GameState.experimentSchedule) {
-      localStorage.setItem('psych-experiment-schedule', JSON.stringify(GameState.experimentSchedule));
+      localStorage.setItem('psych-experiment-v20-schedule', JSON.stringify(GameState.experimentSchedule));
     }
   }
   catch (e) { console.warn('localStorage save failed:', e); }
@@ -396,9 +396,9 @@ function saveToLocalStorage() {
 
 function loadFromLocalStorage() {
   try {
-    const schedule = localStorage.getItem('psych-experiment-schedule');
+    const schedule = localStorage.getItem('psych-experiment-v20-schedule');
     if (schedule) GameState.experimentSchedule = JSON.parse(schedule);
-    const data = localStorage.getItem('psych-experiment-data');
+    const data = localStorage.getItem('psych-experiment-v20-data');
     if (data) {
       GameState.allTrialsData = JSON.parse(data);
       GameState.currentTrial = GameState.allTrialsData.length;

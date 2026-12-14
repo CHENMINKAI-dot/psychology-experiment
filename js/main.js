@@ -104,12 +104,12 @@
 
     mainArea.innerHTML = `
       <div id="experiment-end" class="phase-transition">
-        <div class="end-title">🎉 实验完成！</div>
+        <div class="end-title">试炼完成</div>
         <div class="end-subtitle">
           你已完成全部 ${TOTAL_TRIALS} 轮实验
         </div>
         <div style="font-size:1.3rem;color:var(--gold-light);margin:8px 0;">
-          💰 累计金币: ${GameState.gold.toFixed(0)}
+          累计金币　<strong>${GameState.gold.toFixed(0)}</strong>
         </div>
         <div style="margin-top:16px;display:flex;gap:16px;">
           <button class="btn btn-primary" id="btn-export-json">
@@ -174,12 +174,12 @@
 
     const phaseNames = {
       'init': '准备中',
-      'info-collection': '🔍 信息收集',
-      'route-planning': '🗺️ 路线规划',
-      'plan-execution': '⚔️ 规划执行',
-      'dragon': '🐉 巨龙挑战',
-      'trial-result': '📊 结算',
-      'experiment-end': '🏁 实验结束',
+      'info-collection': '信息收集',
+      'route-planning': '路线规划',
+      'plan-execution': '规划执行',
+      'dragon': '巨龙挑战',
+      'trial-result': '结算',
+      'experiment-end': '实验结束',
     };
     phaseIndicator.textContent = phaseNames[GameState.phase] || GameState.phase;
   }
@@ -215,6 +215,7 @@
 
     // ── Image preloading ──
     const imagesToPreload = [
+      'assets/storyboard.png',
       'assets/勇者与巨龙_游戏标题.webp?v=2',
       'assets/像素风勇者斗巨龙_游戏封面_金红勇者.webp',
       'assets/landing-menu-frame-hd-1.webp',
@@ -235,10 +236,11 @@
     const loadingPercent = document.getElementById('loading-percent');
     let loadedCount = 0;
     const total = imagesToPreload.length;
+    let graphics=0;
 
-    function updateProgress() {
-      loadedCount++;
-      const pct = Math.round((loadedCount / total) * 100);
+    function updateProgress(onlyGraphics=false) {
+      if(!onlyGraphics)loadedCount++;
+      const pct = Math.floor((loadedCount / total) * 39 + graphics*61);
       loadingBarFill.style.width = pct + '%';
       loadingPercent.textContent = pct + '%';
     }
@@ -256,7 +258,9 @@
       });
     });
 
-    preloadChain.then(function() {
+    const gpu=window.StormBattle?.preload(value=>{graphics=value;updateProgress(true)});
+    Promise.all([preloadChain,gpu]).then(function() {
+      graphics=1;updateProgress(true);
       // Small delay so user can see 100% before fade
       setTimeout(function() {
         loadingOverlay.classList.add('is-hidden');
@@ -437,8 +441,8 @@
       app.style.display = '';
 
       // Always start fresh — clear any previous session data
-      localStorage.removeItem('psych-experiment-data');
-      localStorage.removeItem('psych-experiment-schedule');
+      localStorage.removeItem('psych-experiment-v20-data');
+      localStorage.removeItem('psych-experiment-v20-schedule');
       GameState.allTrialsData = [];
       GameState.gold = 0;
       GameState.startNewExperiment();

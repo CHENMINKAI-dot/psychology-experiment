@@ -1,0 +1,35 @@
+#stage.live3d{background:#28243b url("../assets/DNF风格黑暗城堡背景_横版.webp") center/cover no-repeat}
+#stage.live3d .art{display:none}
+#stage .battle3d{position:absolute;inset:0;width:100%;height:100%;z-index:-2;pointer-events:none}
+#stage.live3d .shade{background:linear-gradient(180deg,#07061a70,transparent 20% 72%,#070619a3),radial-gradient(ellipse at center,transparent 46%,#07061b69 98%)}
+
+/* Battle HUD alignment */
+#stage #challenge .sword {
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: 51%;
+  height: 51%;
+  transform-origin: center;
+}
+#stage #challenge:hover .sword { transform: scale(1.035) }
+#stage #chaltext {
+  z-index: 1;
+  top: 62%;
+  padding-inline-start: .09em;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#stage:not(.paid) #chaltext {
+  background: linear-gradient(90deg,transparent,#1c0c10f7 17% 83%,transparent);
+  color: #ffd9ad;
+  text-shadow: 0 .1cqw .16cqw #140506, 0 0 .46cqw #a1200f;
+}
+#stage .sword { filter: drop-shadow(0 0 .33cqw #f38031) }
+#blade > g { translate: -.924px 1.182px }
+#blade > path { transform: matrix(.8,0,0,.93,16,3.5); opacity: .79 }
+#stage #challenge:focus-visible { outline-color: #ffd89c; outline-offset: .18cqw }
+@media(prefers-reduced-motion:reduce){
+  #stage #challenge,#stage .sword { transition: none }
+  #stage #challenge:hover:not(:disabled),#stage #challenge:hover .sword { transform: none }
+}
